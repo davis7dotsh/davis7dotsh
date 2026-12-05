@@ -98,8 +98,17 @@ export async function createViewer(
 	function distance() {
 		return Math.max(view[5], view[6] / camera.aspect);
 	}
-	function reset(name = 'rack') {
+	const step = Math.PI / 12;
+	const turns = new Map([
+		['ArrowLeft', () => controls.rotateLeft(step)],
+		['ArrowRight', () => controls.rotateLeft(-step)],
+		['ArrowUp', () => controls.rotateUp(step)],
+		['ArrowDown', () => controls.rotateUp(-step)]
+	]);
+	function setView(name = 'rack') {
 		clear();
+		const turn = turns.get(name);
+		if (turn) return turn();
 		view = views.get(name) ?? views.get('rack')!;
 		const [y, z, dx, dy, dz] = view;
 		controls.target.set(0, y, z);
@@ -128,6 +137,7 @@ export async function createViewer(
 	let active: THREE.Object3D | undefined;
 	let pinned = false;
 	let dismissed: THREE.Object3D | undefined;
+	let hoverTimer: ReturnType<typeof setTimeout> | undefined;
 	function highlight(next?: THREE.Object3D) {
 		if (next === active) return;
 		for (const [mesh, { part, original }] of owners) {
@@ -146,6 +156,7 @@ export async function createViewer(
 		draw();
 	}
 	function clear() {
+		clearTimeout(hoverTimer);
 		highlight();
 		pinned = false;
 		canvas.style.cursor = 'grab';
@@ -164,6 +175,8 @@ export async function createViewer(
 		const rect = canvas.getBoundingClientRect();
 		const x = event.clientX - rect.left,
 			y = event.clientY - rect.top;
+		// Input can arrive after a camera change but before the next render.
+		camera.updateMatrixWorld();
 		ray.setFromCamera(
 			new THREE.Vector2((2 * x) / rect.width - 1, 1 - (2 * y) / rect.height),
 			camera
@@ -177,19 +190,25 @@ export async function createViewer(
 		return owner && product ? { owner, product, x, y } : null;
 	}
 	function inspect(event: PointerEvent, pin: boolean) {
+		clearTimeout(hoverTimer);
 		const found = hit(event);
 		if (!pin && dismissed && found?.owner === dismissed) return;
 		dismissed = undefined;
-		if (!found || (pin && pinned && found.owner === active && !event.metaKey && !event.ctrlKey))
-			return clear();
-		if (pin && (event.metaKey || event.ctrlKey)) {
+		if (pin && found && (event.metaKey || event.ctrlKey)) {
 			window.open(found.product.href, '_blank', 'noopener,noreferrer');
 			return;
 		}
-		highlight(found.owner);
-		pinned = pin;
-		canvas.style.cursor = 'pointer';
-		select({ id: found.product.id, x: found.x, y: found.y, pinned });
+		if (!pin && found?.owner === active) return;
+		function show() {
+			if (!found || (pin && pinned && found.owner === active)) return clear();
+			highlight(found.owner);
+			pinned = pin;
+			canvas.style.cursor = 'pointer';
+			select({ id: found.product.id, x: found.x, y: found.y, pinned });
+		}
+		// Keep the card still and allow crossing other meshes on the way to it.
+		if (!pin && active) hoverTimer = setTimeout(show, 140);
+		else show();
 	}
 
 	let start: { x: number; y: number; id: number } | undefined;
@@ -231,14 +250,7 @@ export async function createViewer(
 		},
 		events
 	);
-	canvas.addEventListener(
-		'pointerleave',
-		() => {
-			dismissed = undefined;
-			if (!pinned) clear();
-		},
-		events
-	);
+	canvas.addEventListener('pointerleave', () => clearTimeout(hoverTimer), events);
 	canvas.addEventListener('wheel', clear, { ...events, passive: true });
 	function zoom(inward: boolean) {
 		clear();
@@ -248,23 +260,12 @@ export async function createViewer(
 	canvas.addEventListener(
 		'keydown',
 		(e) => {
-			const step = Math.PI / 12;
-			const actions: Record<string, () => void> = {
-				ArrowLeft: () => controls.rotateLeft(step),
-				ArrowRight: () => controls.rotateLeft(-step),
-				ArrowUp: () => controls.rotateUp(step),
-				ArrowDown: () => controls.rotateUp(-step),
-				'+': () => zoom(true),
-				'=': () => zoom(true),
-				'-': () => zoom(false),
-				Home: reset
-			};
-			const action = actions[e.key];
-			if (action && !e.metaKey && !e.ctrlKey && !e.altKey) {
-				e.preventDefault();
-				clear();
-				action();
-			}
+			if (e.metaKey || e.ctrlKey || e.altKey) return;
+			if (turns.has(e.key)) setView(e.key);
+			else if (e.key === 'Home') setView();
+			else if (['+', '=', '-'].includes(e.key)) zoom(e.key !== '-');
+			else return;
+			e.preventDefault();
 		},
 		events
 	);
@@ -290,11 +291,12 @@ export async function createViewer(
 	const observer = new ResizeObserver(resize);
 	observer.observe(canvas);
 	resize();
-	reset();
+	setView();
 	layout(false);
 	signal.addEventListener(
 		'abort',
 		() => {
+			clearTimeout(hoverTimer);
 			highlight();
 			cancelAnimationFrame(frame);
 			observer.disconnect();
@@ -306,10 +308,14 @@ export async function createViewer(
 		{ once: true }
 	);
 	return {
-		reset,
+		setView,
 		zoom,
 		layout,
 		clear,
+		leave() {
+			dismissed = undefined;
+			if (!pinned) clear();
+		},
 		dismiss() {
 			dismissed = active;
 			clear();

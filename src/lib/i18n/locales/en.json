@@ -544,5 +544,12 @@
 	"m_bc47559ffcbb": "Holds the firewall and a row of keystone ports in one rack unit.",
 	"m_7e228fe1fca2": "The blue keystone inserts join Ethernet runs at the patch panel. Sold in packs of 25.",
 	"m_14b0ee903656": "The front patch leads come in ten-packs. Two packs cover the rack.",
-	"m_6c7a72e415bb": "The smaller rack at my parents' house runs on 2.5 GbE."
+	"m_6c7a72e415bb": "The smaller rack at my parents' house runs on 2.5 GbE.",
+	"m_c4cc6078ee2a": "Swipe sideways to rotate · Pinch to zoom · Tap a part",
+	"m_54c46b33d809": "Rotate left",
+	"m_453c4235eeb8": "Tilt up",
+	"m_5c6d1460bb56": "Tilt down",
+	"m_9938c21d2ced": "Rotate right",
+	"m_7f9c9e7072c4": "My macOS server has 16 GB of memory and a 256 GB SSD. Apple lists this model refurbished.",
+	"m_8e6d58c29932": "Three hard drives give me 84 TB of raw capacity before redundancy. The listing is for a recertified drive."
 }

@@ -115,11 +115,11 @@ export const products: Product[] = [
 	{
 		id: 'mac',
 		item: 'Mac mini M4',
-		note: 'A small macOS server with 16 GB of memory.',
+		note: 'My macOS server has 16 GB of memory and a 256 GB SSD. Apple lists this model refurbished.',
 		price: 79900,
 		quantity: 1,
 		image: '/home-server/rack-mac.webp',
-		href: 'https://www.apple.com/shop/buy-mac/mac-mini'
+		href: 'https://www.apple.com/shop/product/fu9d3ll/a/'
 	},
 	{
 		id: 'gmktec',
@@ -152,7 +152,7 @@ export const products: Product[] = [
 	{
 		id: 'drives',
 		item: 'Seagate Exos 28 TB',
-		note: 'Three hard drives give me 84 TB of raw capacity before redundancy.',
+		note: 'Three hard drives give me 84 TB of raw capacity before redundancy. The listing is for a recertified drive.',
 		price: 61000,
 		quantity: 3,
 		image: '/home-server/seagate-exos-28tb.webp',

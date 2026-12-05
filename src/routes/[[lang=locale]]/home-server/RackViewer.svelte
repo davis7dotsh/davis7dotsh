@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromPromise } from 'neverthrow';
 	import { tr } from '#lib/i18n/index.ts';
 	import Dropdown from '#lib/components/Dropdown.svelte';
 	import { products } from './inventory';
@@ -25,24 +26,23 @@
 			if (signal.aborted) return;
 			failed = true;
 			selected = null;
+			viewer = undefined;
 			controller.abort();
 		};
 		canvas.addEventListener('webglcontextlost', fail, { signal });
-		import('./viewer')
-			.then(({ createViewer }) => {
-				if (!signal.aborted) return createViewer(canvas, signal, (value) => (selected = value));
-			})
-			.then((result) => {
-				if (signal.aborted || !result) return;
-				viewer = result;
-				viewer.layout(laptop);
-			})
-			.catch((error) => {
-				if (!signal.aborted) {
-					console.error('Rack viewer', error);
-					fail();
-				}
-			});
+		async function load() {
+			const { createViewer } = await import('./viewer');
+			if (signal.aborted) return;
+			const result = await createViewer(canvas, signal, (value) => (selected = value));
+			if (signal.aborted) return;
+			viewer = result;
+			viewer.layout(laptop);
+		}
+		void fromPromise(load(), (error) => error).mapErr((error) => {
+			if (signal.aborted) return;
+			console.error('Rack viewer', error);
+			fail();
+		});
 		return () => controller.abort();
 	}
 
@@ -54,9 +54,9 @@
 	async function fullscreen() {
 		const request =
 			document.fullscreenElement === stage ? document.exitFullscreen() : stage?.requestFullscreen();
-		await request?.catch(() => {
-			canExpand = false;
-		});
+		if (!request) return;
+		const result = await fromPromise(request, (error) => error);
+		if (result.isErr()) canExpand = false;
 	}
 
 	const paths = {
@@ -129,7 +129,12 @@
 		{/if}
 	</div>
 
-	<div class="viewport">
+	<div
+		class="viewport"
+		role="group"
+		aria-label={tr('My home server rack')}
+		onpointerleave={() => viewer?.leave()}
+	>
 		{#if showingPhoto}
 			<a
 				class="photo"
@@ -194,7 +199,11 @@
 			{#if failed}{tr('3D unavailable. Showing the rack photo.')}
 			{:else if !photo && viewer}
 				<span class="mouse">{tr('Drag to rotate · Scroll to zoom · Click a part to inspect')}</span>
-				<span class="touch">{tr('Drag to rotate · Pinch to zoom · Tap a part')}</span>
+				<span class="touch">
+					{expanded
+						? tr('Drag to rotate · Pinch to zoom · Tap a part')
+						: tr('Swipe sideways to rotate · Pinch to zoom · Tap a part')}
+				</span>
 			{:else if !photo}{tr('Loading 3D model…')}{/if}
 		</span>
 		<div class="buttons">
@@ -211,9 +220,13 @@
 							{ value: 'network', text: tr('Networking') },
 							{ value: 'compute', text: tr('Compute') },
 							{ value: 'storage', text: tr('Storage and power') },
-							{ value: 'rear', text: tr('Rear') }
+							{ value: 'rear', text: tr('Rear') },
+							{ value: 'ArrowLeft', text: tr('Rotate left'), symbol: '←', repeat: true },
+							{ value: 'ArrowUp', text: tr('Tilt up'), symbol: '↑', repeat: true },
+							{ value: 'ArrowDown', text: tr('Tilt down'), symbol: '↓', repeat: true },
+							{ value: 'ArrowRight', text: tr('Rotate right'), symbol: '→', repeat: true }
 						]}
-						onselect={(view) => viewer?.reset(view)}
+						onselect={(view) => viewer?.setView(view)}
 					/>
 				</div>
 				<button
@@ -236,7 +249,7 @@
 					disabled={!viewer}
 					aria-label={tr('Reset view')}
 					title={tr('Reset view')}
-					onclick={() => viewer?.reset()}
+					onclick={() => viewer?.setView()}
 				>
 					{@render icon('reset')}
 				</button>
@@ -402,13 +415,9 @@
 		border: 1px solid var(--color-border-strong);
 		font-size: 0.875rem;
 		line-height: 1.5;
-		pointer-events: none;
 	}
 	.inspector.left {
 		left: clamp(0.75rem, calc(var(--x) - 18.65rem), 100% - 18.25rem);
-	}
-	.inspector.pinned {
-		pointer-events: auto;
 	}
 	strong {
 		display: block;
@@ -431,6 +440,10 @@
 		color: var(--color-text-subtle);
 	}
 	@media (pointer: coarse) {
+		/* OrbitControls sets touch-action inline. Keep vertical page scroll outside fullscreen. */
+		.stage:not(:fullscreen) canvas {
+			touch-action: pan-y !important;
+		}
 		.mouse {
 			display: none;
 		}
@@ -444,22 +457,31 @@
 		}
 		.stage {
 			height: clamp(32rem, 75svh, 47rem);
+			display: grid;
+			grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+			gap: 0.25rem;
+			padding-block: 0.6rem;
 		}
 		.viewport {
-			top: 3.75rem;
-			height: calc(100% - 8.75rem);
+			position: relative;
+			height: auto;
 		}
 		.switches,
 		.tools {
-			inset-inline: 0.6rem;
-		}
-		.switches {
-			top: 0.6rem;
+			position: relative;
+			inset: auto;
+			margin-inline: 0.6rem;
+			min-width: 0;
 		}
 		.tools {
-			bottom: 0.6rem;
 			flex-direction: column-reverse;
 			justify-content: center;
+		}
+		.buttons {
+			max-width: 100%;
+		}
+		.views {
+			min-width: 0;
 		}
 		.hint {
 			max-width: none;
@@ -470,6 +492,8 @@
 		.inspector.left {
 			inset: auto 0.75rem 0.25rem;
 			width: auto;
+			max-height: 100%;
+			overflow: auto;
 		}
 	}
 </style>

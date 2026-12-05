@@ -13,7 +13,7 @@
 	}: {
 		label: string;
 		ariaLabel?: string;
-		options: { value: string; text: string }[];
+		options: { value: string; text: string; symbol?: string; repeat?: boolean }[];
 		value?: string;
 		disabled?: boolean;
 		above?: boolean;
@@ -129,16 +129,19 @@
 			{#each options as item, index (item.value)}
 				<button
 					type="button"
+					class={{ symbol: !!item.symbol }}
+					title={item.symbol ? item.text : undefined}
+					aria-label={item.symbol ? item.text : undefined}
 					role={value === undefined ? 'menuitem' : 'menuitemradio'}
 					aria-checked={value === undefined ? undefined : item.value === value}
 					tabindex="-1"
 					onkeydown={(event) => itemKey(event, index)}
 					onclick={() => {
-						close();
+						if (!item.repeat) close();
 						onselect(item.value);
 					}}
 				>
-					{item.text}
+					{item.symbol ?? item.text}
 					{#if item.value === value}<Icon name="check" />{/if}
 				</button>
 			{/each}
@@ -174,6 +177,12 @@
 	}
 	.trigger {
 		font-weight: 500;
+	}
+	.trigger > span:not(.prefix) {
+		min-width: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
 	}
 	.prefix {
 		color: var(--color-text-subtle);
@@ -222,9 +231,20 @@
 		top: auto;
 		bottom: calc(100% + 0.375rem);
 	}
+	.menu:has(.symbol) {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(44px, 1fr));
+	}
 	.menu button {
+		grid-column: 1 / -1;
 		justify-content: space-between;
 		padding-inline: 0.55rem;
+	}
+	.menu button.symbol {
+		grid-column: auto;
+		justify-content: center;
+		border-top: 1px solid var(--color-border);
+		font-size: 1.125rem;
 	}
 	.menu button[aria-checked='true'] {
 		font-weight: 600;
