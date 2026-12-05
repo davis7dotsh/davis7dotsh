@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { tr } from '#lib/i18n/index.ts';
+	import Dropdown from '#lib/components/Dropdown.svelte';
 	import { products } from './inventory';
 	import Price from './Price.svelte';
 	import type { Selection, Viewer } from './viewer';
@@ -101,16 +102,17 @@
 	}}
 >
 	<div class="switches">
-		<label>
-			<span class="shelf-label">{tr('Top shelf')}</span>
-			<select
+		<div class="shelf">
+			<Dropdown
+				label={tr('Top shelf')}
 				value={laptop ? 'laptop' : 'eero'}
-				onchange={(e) => swap(e.currentTarget.value === 'laptop')}
-			>
-				<option value="eero">{tr('eero and hub')}</option>
-				<option value="laptop">MacBook Pro</option>
-			</select>
-		</label>
+				options={[
+					{ value: 'eero', text: tr('eero and hub') },
+					{ value: 'laptop', text: 'MacBook Pro' }
+				]}
+				onselect={(value) => swap(value === 'laptop')}
+			/>
+		</div>
 		{#if !failed}
 			<div class="modes">
 				<button aria-pressed={!photo} onclick={() => (photo = false)}>3D</button>
@@ -197,24 +199,23 @@
 		</span>
 		<div class="buttons">
 			{#if !showingPhoto}
-				<select
-					class="views"
-					value=""
-					aria-label={tr('Camera views')}
-					disabled={!viewer}
-					onchange={(e) => {
-						viewer?.reset(e.currentTarget.value);
-						e.currentTarget.value = '';
-					}}
-				>
-					<option value="" disabled>{tr('Views')}</option>
-					<option value="rack">{tr('Full rack')}</option>
-					<option value="top">{tr('Top shelf')}</option>
-					<option value="network">{tr('Networking')}</option>
-					<option value="compute">{tr('Compute')}</option>
-					<option value="storage">{tr('Storage and power')}</option>
-					<option value="rear">{tr('Rear')}</option>
-				</select>
+				<div class="views">
+					<Dropdown
+						label={tr('Views')}
+						ariaLabel={tr('Camera views')}
+						above
+						disabled={!viewer}
+						options={[
+							{ value: 'rack', text: tr('Full rack') },
+							{ value: 'top', text: tr('Top shelf') },
+							{ value: 'network', text: tr('Networking') },
+							{ value: 'compute', text: tr('Compute') },
+							{ value: 'storage', text: tr('Storage and power') },
+							{ value: 'rear', text: tr('Rear') }
+						]}
+						onselect={(view) => viewer?.reset(view)}
+					/>
+				</div>
 				<button
 					disabled={!viewer}
 					aria-label={tr('Zoom out')}
@@ -325,47 +326,31 @@
 	.tools {
 		bottom: 1rem;
 	}
-	.switches label {
-		align-items: center;
-		padding-inline-start: 0.8rem;
-		background: var(--control);
-		border: 1px solid var(--color-border-strong);
-		gap: 0.25rem;
-		font-size: 0.875rem;
-		color: var(--color-text-muted);
+	:is(.switches, .tools):has(:global([aria-expanded='true'])) {
+		z-index: 4;
 	}
-	.switches select {
-		border: 0;
+	.shelf {
+		min-width: 0;
+		pointer-events: auto;
 	}
 	.views {
-		width: 6rem;
-		border: 0;
-		border-right: 1px solid var(--color-border);
-		padding-inline: 0.4rem;
+		border-inline-end: 1px solid var(--color-border);
 	}
-	.switches label,
 	.buttons,
 	.modes {
 		display: flex;
 		pointer-events: auto;
 	}
+	.shelf,
 	.modes,
-	.buttons:not(:empty),
-	select {
+	.buttons:not(:empty) {
 		background: var(--control);
 		border: 1px solid var(--color-border-strong);
 	}
-	button,
-	select {
+	button {
 		color: var(--color-text-muted);
 		font-size: 0.875rem;
 		cursor: pointer;
-	}
-	select {
-		padding: 0 0.65rem;
-		min-height: 44px;
-	}
-	button {
 		display: grid;
 		place-items: center;
 		min-width: 44px;
@@ -380,8 +365,7 @@
 		font-weight: 600;
 		box-shadow: inset 0 -2px var(--color-text);
 	}
-	button:hover:not(:disabled),
-	select:hover {
+	button:hover:not(:disabled) {
 		background: var(--color-surface-elevated);
 		color: var(--color-text);
 	}
@@ -389,7 +373,7 @@
 		opacity: 0.45;
 		cursor: default;
 	}
-	:is(button, select, canvas, .photo):focus-visible {
+	:is(button, canvas, .photo):focus-visible {
 		outline: 2px solid var(--color-focus);
 		outline-offset: 2px;
 	}
@@ -455,23 +439,8 @@
 		}
 	}
 	@media (max-width: 48rem) {
-		.switches label {
-			padding: 0;
+		.shelf {
 			max-width: 54%;
-		}
-		.switches select {
-			min-width: 0;
-			max-width: 100%;
-		}
-		.shelf-label {
-			position: absolute;
-			width: 1px;
-			height: 1px;
-			overflow: hidden;
-			clip-path: inset(50%);
-		}
-		.views {
-			width: 5rem;
 		}
 		.stage {
 			height: clamp(32rem, 75svh, 47rem);
