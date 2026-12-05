@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { parse } from 'svelte/compiler';
 import { localizedPagePaths } from '../src/lib/i18n/config.ts';
 import { getSeo } from '../src/lib/seo.ts';
-import { setups } from '../src/routes/[[lang=locale]]/home-server/inventory.ts';
+import { products, secondary } from '../src/routes/[[lang=locale]]/home-server/inventory.ts';
 
 const catalogPath = 'src/lib/i18n/locales/en.json';
 const metadataPath = 'src/lib/i18n/locales/en.metadata.json';
@@ -65,7 +65,7 @@ function collectData(value, key, file) {
 for (const file of readdirSync('src/lib/ai/data').filter((file) => file.endsWith('.json'))) {
 	collectData(JSON.parse(readFileSync(`src/lib/ai/data/${file}`, 'utf8')), '', file);
 }
-collectData(setups, '', 'src/routes/[[lang=locale]]/home-server/inventory.ts');
+collectData([products, secondary], '', 'src/routes/[[lang=locale]]/home-server/inventory.ts');
 for (const path of [...localizedPagePaths, '/ai', '/og']) {
 	const { title, description } = getSeo(path);
 	add(title, 'src/lib/seo.ts');

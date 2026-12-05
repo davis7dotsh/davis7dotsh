@@ -37,10 +37,10 @@ export default defineConfig({
 				directives: {
 					'default-src': ['self'],
 					'base-uri': ['self'],
-					'connect-src': ['self'],
+					'connect-src': ['self', 'blob:'],
 					'font-src': ['self'],
 					'form-action': ['self'],
-					'img-src': ['self', 'data:'],
+					'img-src': ['self', 'data:', 'blob:'],
 					'object-src': ['none'],
 					'script-src': ['self', themeScriptHash],
 					'style-src-elem': ['self'],

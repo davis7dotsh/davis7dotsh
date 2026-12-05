@@ -73,8 +73,8 @@ const seoByPath: Record<string, SeoConfig> = {
 		image: '/og/macos.png'
 	},
 	'/home-server': {
-		title: 'My Home Servers - Ben Davis',
-		description: 'The hardware, links, and cost breakdowns for my home server setups.',
+		title: 'My Home Server - Ben Davis',
+		description: 'Explore my home server rack in 3D, with parts, prices and links.',
 		path: '/home-server',
 		image: '/og/home-server.png'
 	},

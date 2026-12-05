@@ -69,8 +69,7 @@ const specs = [
 		title: 'My Home Server',
 		kicker: 'davis7.sh/home-server',
 		description: '',
-		receipt: ['Networking', 'NAS + Storage', 'Rack', 'Compute', '$7,078.92'],
-		artifact: 'Ledger'
+		productImage: 'rack-poster.webp'
 	},
 	{
 		slug: 'karabiner',
@@ -421,12 +420,16 @@ function pageHtml(spec) {
 					<h1>${escapeHtml(spec.title)}</h1>
 					<p class="description">${escapeHtml(spec.description)}</p>
 				</div>
-				<aside class="side">
+				${
+					spec.productImage
+						? `<img style="position:absolute;right:86px;top:38px;height:554px" src="${fileUrl(root, 'static', 'home-server', spec.productImage)}" alt="" />`
+						: `<aside class="side">
 					<p class="artifact">${escapeHtml(spec.artifact)}</p>
 					<div class="receipt">
 						${spec.receipt.map((line) => `<span>${escapeHtml(line)}</span>`).join('')}
 					</div>
-				</aside>
+				</aside>`
+				}
 			</div>
 			<div class="wire"></div>
 		</div>
