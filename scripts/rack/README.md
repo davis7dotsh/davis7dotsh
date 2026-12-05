@@ -16,3 +16,7 @@ node scripts/rack/build.mjs "$work/out/ao.bin"
 The middle command can also run on a Forge worker with the temporary directory as input. Use the returned `ao.bin` in the last command. Regenerate it after changing geometry or group order because the shading follows vertex order.
 
 Check both layouts and the camera presets on `/en/home-server`. The loading poster, product stills and social preview are static images. Refresh them when their subjects change.
+
+## Visual references
+
+Compare the [default view](overview.jpg) and the [compute shelf with a Spark highlighted](compute.jpg) after changing the geometry, lighting or camera framing. Both screenshots use the dark theme in a 1320 × 1060 viewport.
