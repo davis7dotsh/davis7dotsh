@@ -1,301 +1,329 @@
-export const setups = [
+export type Product = {
+	id: string;
+	item: string;
+	note?: string;
+	/** Unit price in US cents. Reference listings are excluded from the subtotal. */
+	price: number | null;
+	reference?: boolean;
+	quantity: number;
+	image: string;
+	href: string;
+};
+
+export const products: Product[] = [
 	{
-		id: 'main',
-		title: 'Main Rack',
-		image: '/home-server/main-rack-setup.jpeg',
-		alt: 'Main home server rack with networking gear, NAS, and rackmount power protection',
-		note: 'The full home setup, built for 10Gb networking',
-		diagram: {
-			image: '/home-server/main-network-diagram.png',
-			width: 2462,
-			height: 1526,
-			alt: 'Main network topology showing AT&T and Firewalla on VLAN 20, with an eero access point, switches, NAS, and Mac mini separated across VLANs 10, 30, and 40'
-		},
-		purchases: [
-			{
-				item: 'Firewalla Gold Pro',
-				price: '$929.00',
-				href: 'https://firewalla.com/collections/firewalla-gold/products/firewalla-gold-pro',
-				image: '/home-server/firewalla-gold-pro.png',
-				alt: 'Firewalla Gold Pro firewall with its front ports visible',
-				layout: 'large'
-			},
-			{
-				item: 'Cable Matters 24-Port Patch Panel',
-				price: '$29.99',
-				href: 'https://davis7.link/cable-matters-patch-panel',
-				image: '/home-server/cable-matters-patch-panel.jpg',
-				alt: 'Cable Matters 24-port patch panel and cable management bar',
-				layout: 'wide'
-			},
-			{
-				item: 'VCE CAT6A Keystone Couplers (25 Pack)',
-				price: '$24.99',
-				href: 'https://davis7.link/vce-cat6a-couplers',
-				image: '/home-server/vce-cat6a-couplers.jpg',
-				alt: 'Blue VCE CAT6A keystone couplers arranged beside one enlarged coupler',
-				layout: 'standard'
-			},
-			{
-				item: 'CABNEER Cat8 Cables (1 ft, 10 Pack)',
-				price: '$16.19',
-				href: 'https://davis7.link/cabneer-cat8-1ft-10-pack',
-				image: '/home-server/cabneer-cat8-1ft-10-pack.jpg',
-				alt: 'Ten short black and blue braided CABNEER Cat8 Ethernet cables',
-				layout: 'standard'
-			},
-			{
-				item: 'Firewalla Gold Pro Rack Mount',
-				price: '$82.00',
-				href: 'https://firewalla.com/products/firewalla-gold-pro-rack-mount?variant=45741344948468',
-				image: '/home-server/firewalla-gold-pro-rack-mount.png',
-				alt: 'Firewalla Gold Pro installed in its rack mount',
-				layout: 'wide'
-			},
-			{
-				item: 'Synology E10G30-T1 Adapter',
-				price: '$129.99',
-				href: 'https://davis7.link/synology-10gbe-adapter',
-				image: '/home-server/synology-10gb-adapter.jpg',
-				alt: 'Synology E10G30-T1 single-port 10GbE adapter',
-				layout: 'standard'
-			},
-			{
-				item: '8311 XGSPON ONU Stick',
-				price: '$135.00',
-				href: 'https://davis7.link/xgspon-onu-stick',
-				image: '/home-server/modem-spoofing-stick.jpg',
-				alt: '8311 XGSPON ONU SFP+ stick with optical transceiver',
-				layout: 'standard'
-			},
-			{
-				item: 'Samsung 9100 PRO 1TB SSD',
-				price: '$249.99 × 2',
-				href: 'https://davis7.link/samsung-9100-pro-1tb',
-				image: '/home-server/nas-cache-ssd.jpg',
-				alt: 'Samsung 9100 PRO M.2 SSD',
-				layout: 'wide'
-			},
-			{
-				item: 'Seagate Exos 28TB Drives',
-				price: '$610.00 × 3',
-				href: 'https://shop.app/products/9776353509654/seagate-exos-st28000nm000c-28tb-7-2k-rpm-sata-6gb-s-512e-cmr-3?variantId=49428994588950',
-				image: '/home-server/seagate-exos-28tb.png',
-				alt: 'Seagate Exos 28TB enterprise hard drive',
-				layout: 'portrait'
-			},
-			{
-				item: 'ECHOGEAR 20U Open Frame Rack',
-				price: '$229.99',
-				href: 'https://davis7.link/echogear-20u-rack',
-				image: '/home-server/echogear-20u-rack.jpg',
-				alt: 'ECHOGEAR 20U open frame server rack',
-				layout: 'portrait'
-			},
-			{
-				item: 'CyberPower CPS1215RMS Surge Protector',
-				price: '$68.95',
-				href: 'https://davis7.link/cyberpower-rack-surge',
-				image: '/home-server/cyberpower-rack-surge-protector.jpg',
-				alt: 'CyberPower CPS1215RMS 1U rackmount surge protector',
-				layout: 'wide'
-			},
-			{
-				item: 'NETGEAR MS510TXUP Managed Switch',
-				price: '$689.99',
-				href: 'https://davis7.link/netgear-ms510txup',
-				image: '/home-server/netgear-managed-10g-switch.jpg',
-				alt: 'NETGEAR MS510TXUP managed multi-gigabit switch',
-				layout: 'wide'
-			},
-			{
-				item: 'eero Pro 7 Router',
-				price: '$299.99',
-				href: 'https://davis7.link/eero-pro-7',
-				image: '/home-server/eero-pro-7.jpg',
-				alt: 'White eero Pro 7 mesh Wi-Fi router',
-				layout: 'portrait'
-			},
-			{
-				item: 'Synology DS1825+',
-				price: '$1,149.99',
-				href: 'https://davis7.link/synology-ds1825',
-				image: '/home-server/synology-ds1825.jpg',
-				alt: 'Synology DS1825+ eight-bay NAS enclosure',
-				layout: 'wide'
-			},
-			{
-				item: 'Mac mini',
-				price: '$799.00',
-				href: 'https://www.apple.com/shop/buy-mac/mac-mini',
-				image: '/home-server/mac-mini.jpg',
-				alt: 'Silver Mac mini viewed from the front',
-				layout: 'standard'
-			},
-			{
-				item: 'TP-Link TL-SX1008 Switch',
-				price: '$274.00',
-				href: 'https://davis7.link/tp-link-tl-sx1008',
-				image: '/home-server/tp-link-10g-switch.jpg',
-				alt: 'TP-Link TL-SX1008 eight-port 10G switch',
-				layout: 'wide'
-			},
-			{
-				item: 'NVIDIA DGX Spark (×2)',
-				price: '$4,649.99 × 2',
-				href: 'https://amzn.to/4bxgOco',
-				image: '/home-server/nvidia-dgx-spark.jpg',
-				alt: 'Two gold NVIDIA DGX Spark personal AI supercomputers stacked together',
-				layout: 'wide'
-			},
-			{
-				item: 'ASUS 400G QSFP112 DAC Cable',
-				price: '$175.99',
-				href: 'https://amzn.to/4yZoDBH',
-				image: '/home-server/asus-400g-qsfp112-dac-cable.png',
-				alt: 'Short black braided ASUS 400G QSFP112 cable with silver connectors',
-				layout: 'wide'
-			},
-			{
-				item: 'Framework Desktop (Ryzen AI Max+ 395, 64GB)',
-				price: '$1,599.00',
-				href: 'https://frame.work/desktop',
-				image: '/home-server/framework-desktop.jpg',
-				alt: 'Black Framework Desktop with a checkered front panel',
-				layout: 'portrait'
-			},
-			{
-				item: 'GMKtec K8 Plus Mini PC',
-				price: '$809.99',
-				href: 'https://amzn.to/4b98JKD',
-				image: '/home-server/gmktec-k8-plus.jpg',
-				alt: 'Two black GMKtec K8 Plus mini PCs showing front and rear ports',
-				layout: 'portrait'
-			},
-			{
-				item: 'MINISFORUM DEG1 eGPU Dock',
-				price: '$109.00',
-				href: 'https://www.amazon.com/dp/B0DCZLPWXK',
-				image: '/home-server/minisforum-deg1-egpu-dock.jpg',
-				alt: 'MINISFORUM DEG1 external GPU dock with OCuLink connector',
-				layout: 'wide'
-			},
-			{
-				item: 'MSI MAG A550BN 550W PSU',
-				price: '$47.99',
-				href: 'https://amzn.to/4eYkdlo',
-				image: '/home-server/msi-mag-a550bn-psu.jpg',
-				alt: 'MSI MAG A550BN 550W power supply next to its box',
-				layout: 'wide'
-			},
-			{
-				item: 'GL.iNet Comet Pro Remote KVM',
-				price: '$179.99',
-				href: 'https://amzn.to/4eRoOqR',
-				image: '/home-server/glinet-comet-pro-kvm.jpg',
-				alt: 'GL.iNet Comet Pro remote KVM with its touchscreen showing an IP address',
-				layout: 'wide'
-			}
-		],
-		breakdown: [
-			{ category: 'Networking & routing', total: '$2,661.14' },
-			{ category: 'NAS & storage', total: '$3,609.96' },
-			{ category: 'Rack & power', total: '$346.93' },
-			{ category: 'Compute & interconnect', total: '$12,792.96' }
-		],
-		total: '$19,410.99'
+		id: 'rack',
+		item: 'Echogear 20U rack',
+		note: 'Open steel frame with shelves for the desktop hardware.',
+		price: 22999,
+		quantity: 1,
+		image: '/home-server/echogear-20u-rack.webp',
+		href: 'https://davis7.link/echogear-20u-rack'
 	},
 	{
-		id: 'parents',
-		title: 'Secondary Rack',
-		image: '/home-server/parents-rack-setup.jpeg',
-		alt: 'Parents rack with a white mini rack, NAS, Firewalla Orange, eero routers, and surge protector',
-		note: "Smaller version at my parent's place, built for 2.5Gb networking",
-		diagram: {
-			image: '/home-server/secondary-network-diagram.png',
-			width: 1848,
-			height: 1500,
-			alt: 'Secondary network topology showing AT&T connected through Firewalla to a switch, eero access point, and NAS'
-		},
-		purchases: [
-			{
-				item: 'Firewalla Orange',
-				price: '$389.00',
-				href: 'https://firewalla.com/products/firewalla-orange',
-				image: '/home-server/firewalla-orange.png',
-				alt: 'Orange Firewalla Orange firewall with its front ports visible',
-				layout: 'large'
-			},
-			{
-				item: 'eero 7 Routers (2 Pack)',
-				price: '$279.99',
-				href: 'https://davis7.link/eero-7-2-pack',
-				image: '/home-server/eero-7-2-pack.jpg',
-				alt: 'Pair of white eero 7 mesh Wi-Fi routers',
-				layout: 'portrait'
-			},
-			{
-				item: 'NETGEAR MS308 2.5G Switch',
-				price: '$129.99',
-				href: 'https://davis7.link/netgear-ms308',
-				image: '/home-server/netgear-ms308.jpg',
-				alt: 'NETGEAR MS308 eight-port 2.5G switch',
-				layout: 'wide'
-			},
-			{
-				item: 'Synology DS225+',
-				price: '$339.99',
-				href: 'https://davis7.link/synology-ds225',
-				image: '/home-server/synology-ds225.jpg',
-				alt: 'Synology DS225+ two-bay NAS enclosure',
-				layout: 'portrait'
-			},
-			{
-				item: 'Seagate Exos 26TB Drives',
-				price: '$575.00 × 2',
-				href: 'https://serverpartdeals.com/products/seagate-exos-st26000nm000c-26tb-7-2k-rpm-sata-6gb-s-512e-cmr-3-5-recertified-hard-drive',
-				image: '/home-server/seagate-exos-26tb.png',
-				alt: 'Seagate Exos 26TB enterprise hard drive',
-				layout: 'standard'
-			},
-			{
-				item: 'Tecmojo 6U Mini Rack',
-				price: '$69.99',
-				href: 'https://davis7.link/tecmojo-6u-rack',
-				image: '/home-server/tecmojo-6u-rack.jpg',
-				alt: 'White Tecmojo 6U mini server rack',
-				layout: 'standard'
-			},
-			{
-				item: 'CABNEER Cat8 Cables (5 Pack)',
-				price: '$30.12',
-				href: 'https://davis7.link/cabneer-cat8-5-pack',
-				image: '/home-server/cabneer-cat8-cables.jpg',
-				alt: 'Five blue braided CABNEER Cat8 Ethernet cables',
-				layout: 'standard'
-			},
-			{
-				item: 'Belkin 12-Outlet Surge Protector',
-				price: '$28.99',
-				href: 'https://davis7.link/belkin-surge-protector',
-				image: '/home-server/belkin-surge-protector.jpg',
-				alt: 'Belkin 12-outlet surge protector power strip',
-				layout: 'standard'
-			},
-			{
-				item: 'Jueraori WiFi Router Storage Cabinet',
-				price: '$123.99',
-				href: 'https://davis7.link/router-storage-cabinet',
-				image: '/home-server/router-storage-cabinet.jpg',
-				alt: 'Walnut Jueraori WiFi router storage cabinet with its rattan doors open',
-				layout: 'wide'
-			}
-		],
-		breakdown: [
-			{ category: 'Networking & routing', total: '$829.10' },
-			{ category: 'NAS & storage', total: '$1,489.99' },
-			{ category: 'Rack & power', total: '$222.97' }
-		],
-		total: '$2,542.06'
+		id: 'framework',
+		item: 'Framework Desktop',
+		note: 'Ryzen AI Max+ 395, 64 GB of memory and a custom tiled front. I run coding agents here.',
+		price: 159900,
+		quantity: 1,
+		image: '/home-server/rack-framework.webp',
+		href: 'https://frame.work/desktop'
+	},
+	{
+		id: 'eero',
+		item: 'eero Pro 7',
+		note: 'Wi-Fi 7 access point. The Firewalla handles routing.',
+		price: 29999,
+		quantity: 1,
+		image: '/home-server/rack-eero.webp',
+		href: 'https://davis7.link/eero-pro-7'
+	},
+	{
+		id: 'hub',
+		item: 'USB-C hub',
+		note: 'Ethernet, USB and card readers on the top shelf. The link shows similar hubs.',
+		price: null,
+		quantity: 1,
+		image: '/home-server/hub.webp',
+		href: 'https://www.amazon.com/s?k=usb+c+hub+ethernet+sd+card+reader+usb+a'
+	},
+	{
+		id: 'laptop',
+		item: 'MacBook Pro 14″',
+		note: 'The alternate top shelf has an M4 Pro MacBook with 24 GB of memory and a 1 TB SSD. The listing is refurbished.',
+		price: 194999,
+		reference: true,
+		quantity: 1,
+		image: '/home-server/macbook-pro-m4.webp',
+		href: 'https://www.bestbuy.com/product/apple-macbook-pro-14-inch-laptop-apple-m4-pro-chip-built-for-apple-intelligence-24gb-memory-1tb-ssd-space-black/JJGCQ8T7S8/sku/6611654'
+	},
+	{
+		id: 'firewalla',
+		item: 'Firewalla Gold Pro',
+		note: 'My router and firewall. It has two 10 GbE ports and two 2.5 GbE ports.',
+		price: 92900,
+		quantity: 1,
+		image: '/home-server/firewalla-gold-pro.webp',
+		href: 'https://firewalla.com/collections/firewalla-gold/products/firewalla-gold-pro'
+	},
+	{
+		id: 'netgear',
+		item: 'Netgear MS510TXUP',
+		note: 'Managed multi-gig switch with PoE and a fiber uplink.',
+		price: 68999,
+		quantity: 1,
+		image: '/home-server/netgear-managed-10g-switch.jpg',
+		href: 'https://davis7.link/netgear-ms510txup'
+	},
+	{
+		id: 'tplink',
+		item: 'TP-Link TL-SX1008',
+		note: 'Eight 10 GbE ports for the wired network.',
+		price: 27400,
+		quantity: 1,
+		image: '/home-server/tp-link-10g-switch.jpg',
+		href: 'https://davis7.link/tp-link-tl-sx1008'
+	},
+	{
+		id: 'patch',
+		item: 'Cable Matters patch panel',
+		note: 'The colored dots on the 24-port panel match the machines below.',
+		price: 2999,
+		quantity: 1,
+		image: '/home-server/cable-matters-patch-panel.webp',
+		href: 'https://davis7.link/cable-matters-patch-panel'
+	},
+	{
+		id: 'spark',
+		item: 'Nvidia DGX Spark',
+		note: 'Four Sparks run local models. Each has a GB10 and 128 GB of unified memory.',
+		price: 464999,
+		quantity: 4,
+		image: '/home-server/rack-spark.webp',
+		href: 'https://amzn.to/4bxgOco'
+	},
+	{
+		id: 'desktop-switch',
+		item: 'TP-Link TL-SX105',
+		note: 'Five-port switch above the Sparks, with its ports facing the back. The model is a visual match.',
+		price: 22999,
+		quantity: 1,
+		reference: true,
+		image: '/home-server/tp-link-tl-sx105.webp',
+		href: 'https://www.bhphotovideo.com/c/product/1698888-REG/tp_link_tl_sx105_5_port_10g_desktop.html'
+	},
+	{
+		id: 'mac',
+		item: 'Mac mini M4',
+		note: 'My macOS server has 16 GB of memory and a 256 GB SSD. Apple lists this model refurbished.',
+		price: 79900,
+		quantity: 1,
+		image: '/home-server/rack-mac.webp',
+		href: 'https://www.apple.com/shop/product/fu9d3ll/a/'
+	},
+	{
+		id: 'gmktec',
+		item: 'GMKtec K8 Plus',
+		note: 'This mini PC runs my model router and tracks usage.',
+		price: 80999,
+		quantity: 1,
+		image: '/home-server/gmktec-k8-plus.webp',
+		href: 'https://amzn.to/4b98JKD'
+	},
+	{
+		id: 'minisforum',
+		item: 'Minisforum UM870 Slim',
+		note: 'Two Linux servers, each with a Ryzen 7 8745H, 32 GB of memory and a 1 TB SSD.',
+		price: 91900,
+		quantity: 2,
+		reference: true,
+		image: '/home-server/minisforum-um870-slim.webp',
+		href: 'https://store.minisforum.com/products/minisforum-um870-slim-mini-pc?variant=48149509374197'
+	},
+	{
+		id: 'nas',
+		item: 'Synology DS1825+',
+		note: 'Eight drive bays for video projects, photos, documents and local models.',
+		price: 114999,
+		quantity: 1,
+		image: '/home-server/synology-ds1825.webp',
+		href: 'https://davis7.link/synology-ds1825'
+	},
+	{
+		id: 'drives',
+		item: 'Seagate Exos 28 TB',
+		note: 'Three hard drives give me 84 TB of raw capacity before redundancy. The listing is for a recertified drive.',
+		price: 61000,
+		quantity: 3,
+		image: '/home-server/seagate-exos-28tb.webp',
+		href: 'https://shop.app/products/9776353509654/seagate-exos-st28000nm000c-28tb-7-2k-rpm-sata-6gb-s-512e-cmr-3?variantId=49428994588950'
+	},
+	{
+		id: 'ups',
+		item: 'CyberPower CP1500PFCRM2U',
+		note: 'A 1500 VA battery backup. The NAS signals servers to shut down during a long outage.',
+		price: 39995,
+		quantity: 1,
+		reference: true,
+		image: '/home-server/cyberpower-cp1500pfcrm2u.webp',
+		href: 'https://www.cyberpowersystems.com/product/ups/pfc-sinewave/cp1500pfcrm2u/'
+	},
+	{
+		id: 'dac',
+		item: 'Asus QSFP112 cable',
+		note: 'Four direct-attach cables connect the Sparks in a ring. Each link runs at 200 Gb/s.',
+		price: 17599,
+		quantity: 4,
+		image: '/home-server/asus-400g-qsfp112-dac-cable.webp',
+		href: 'https://amzn.to/4yZoDBH'
+	},
+	{
+		id: 'cache',
+		item: 'Samsung 9100 Pro 1 TB',
+		note: 'Two NVMe drives inside the Synology serve as its cache.',
+		price: 24999,
+		quantity: 2,
+		image: '/home-server/nas-cache-ssd.webp',
+		href: 'https://davis7.link/samsung-9100-pro-1tb'
+	},
+	{
+		id: 'adapter',
+		item: 'Synology E10G30-T1',
+		note: 'Adds a 10 GbE port at the back of the NAS.',
+		price: 12999,
+		quantity: 1,
+		image: '/home-server/synology-10gb-adapter.webp',
+		href: 'https://davis7.link/synology-10gbe-adapter'
+	},
+	{
+		id: 'onu',
+		item: '8311 XGSPON ONU',
+		note: 'The fiber connection terminates in this SFP+ module.',
+		price: 13500,
+		quantity: 1,
+		image: '/home-server/modem-spoofing-stick.jpg',
+		href: 'https://davis7.link/xgspon-onu-stick'
+	},
+	{
+		id: 'mount',
+		item: 'Firewalla rack mount',
+		note: 'Holds the firewall and a row of keystone ports in one rack unit.',
+		price: 8200,
+		quantity: 1,
+		image: '/home-server/firewalla-gold-pro-rack-mount.png',
+		href: 'https://firewalla.com/products/firewalla-gold-pro-rack-mount?variant=45741344948468'
+	},
+	{
+		id: 'couplers',
+		item: 'VCE Cat6a couplers',
+		note: 'The blue keystone inserts join Ethernet runs at the patch panel. Sold in packs of 25.',
+		price: 2499,
+		quantity: 1,
+		image: '/home-server/vce-cat6a-couplers.webp',
+		href: 'https://davis7.link/vce-cat6a-couplers'
+	},
+	{
+		id: 'cables',
+		item: 'Cabneer Cat8, 10-pack',
+		note: 'The front patch leads come in ten-packs. Two packs cover the rack.',
+		price: 1619,
+		quantity: 2,
+		image: '/home-server/cabneer-cat8-1ft-10-pack.webp',
+		href: 'https://davis7.link/cabneer-cat8-1ft-10-pack'
 	}
-] as const;
+];
+
+export const secondary = {
+	id: 'parents',
+	title: 'Secondary Rack',
+	image: '/home-server/parents-rack-setup.jpeg',
+	alt: 'Parents rack with a white mini rack, NAS, Firewalla Orange, eero routers, and surge protector',
+	note: "The smaller rack at my parents' house runs on 2.5 GbE.",
+	diagram: {
+		image: '/home-server/secondary-network-diagram.png',
+		width: 1848,
+		height: 1500,
+		alt: 'Secondary network topology showing AT&T connected through Firewalla to a switch, eero access point, and NAS'
+	},
+	purchases: [
+		{
+			id: 'secondary-0',
+			item: 'Firewalla Orange',
+			price: 38900,
+			quantity: 1,
+			image: '/home-server/firewalla-orange.webp',
+			href: 'https://firewalla.com/products/firewalla-orange'
+		},
+		{
+			id: 'secondary-1',
+			item: 'eero 7 Routers (2 Pack)',
+			price: 27999,
+			quantity: 1,
+			image: '/home-server/eero-7-2-pack.jpg',
+			href: 'https://davis7.link/eero-7-2-pack'
+		},
+		{
+			id: 'secondary-2',
+			item: 'NETGEAR MS308 2.5G Switch',
+			price: 12999,
+			quantity: 1,
+			image: '/home-server/netgear-ms308.jpg',
+			href: 'https://davis7.link/netgear-ms308'
+		},
+		{
+			id: 'secondary-3',
+			item: 'Synology DS225+',
+			price: 33999,
+			quantity: 1,
+			image: '/home-server/synology-ds225.jpg',
+			href: 'https://davis7.link/synology-ds225'
+		},
+		{
+			id: 'secondary-4',
+			item: 'Seagate Exos 26TB Drives',
+			price: 57500,
+			quantity: 2,
+			image: '/home-server/seagate-exos-26tb.webp',
+			href: 'https://serverpartdeals.com/products/seagate-exos-st26000nm000c-26tb-7-2k-rpm-sata-6gb-s-512e-cmr-3-5-recertified-hard-drive'
+		},
+		{
+			id: 'secondary-5',
+			item: 'Tecmojo 6U Mini Rack',
+			price: 6999,
+			quantity: 1,
+			image: '/home-server/tecmojo-6u-rack.webp',
+			href: 'https://davis7.link/tecmojo-6u-rack'
+		},
+		{
+			id: 'secondary-6',
+			item: 'CABNEER Cat8 Cables (5 Pack)',
+			price: 3012,
+			quantity: 1,
+			image: '/home-server/cabneer-cat8-cables.webp',
+			href: 'https://davis7.link/cabneer-cat8-5-pack'
+		},
+		{
+			id: 'secondary-7',
+			item: 'Belkin 12-Outlet Surge Protector',
+			price: 2899,
+			quantity: 1,
+			image: '/home-server/belkin-surge-protector.webp',
+			href: 'https://davis7.link/belkin-surge-protector'
+		},
+		{
+			id: 'secondary-8',
+			item: 'Jueraori WiFi Router Storage Cabinet',
+			price: 12399,
+			quantity: 1,
+			image: '/home-server/router-storage-cabinet.webp',
+			href: 'https://davis7.link/router-storage-cabinet'
+		}
+	]
+};
+
+export function subtotal(items: Product[]) {
+	return items.reduce((sum, p) => sum + (p.reference ? 0 : (p.price ?? 0) * p.quantity), 0);
+}
+
+const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+export const dollars = (cents: number) => usd.format(cents / 100);
