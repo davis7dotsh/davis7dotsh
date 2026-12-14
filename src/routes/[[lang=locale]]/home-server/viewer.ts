@@ -31,7 +31,8 @@ export async function createViewer(
 	context: WebGL2RenderingContext,
 	bytes: ArrayBuffer,
 	signal: AbortSignal,
-	select: (part: Selection | null) => void
+	select: (part: Selection | null) => void,
+	approachingPreview: (event: PointerEvent) => boolean
 ) {
 	const rack = (await new GLTFLoader().parseAsync(bytes, '')).scene;
 	if (signal.aborted) {
@@ -143,8 +144,13 @@ export async function createViewer(
 		active = next;
 		draw();
 	}
-	function clear() {
+	let gapTimer: ReturnType<typeof setTimeout> | undefined;
+	function cancelHover() {
 		hover = undefined;
+		clearTimeout(gapTimer);
+	}
+	function clear() {
+		cancelHover();
 		dismissed = undefined;
 		highlight();
 		pinned = false;
@@ -176,8 +182,12 @@ export async function createViewer(
 		const product = products.find((p) => p.id === owner?.userData.part);
 		return owner && product ? { owner, product, x, y } : null;
 	}
-	function inspect(event: PointerEvent, pin: boolean) {
+	function inspect(event: PointerEvent, pin: boolean, allowGrace = true) {
 		hover = undefined;
+		if (!pin && allowGrace && approachingPreview(event)) {
+			gapTimer = setTimeout(() => inspect(event, false, false), 160);
+			return;
+		}
 		const found = hit(event);
 		if (!pin && dismissed && found?.owner === dismissed) return;
 		dismissed = undefined;
@@ -198,7 +208,7 @@ export async function createViewer(
 	canvas.addEventListener(
 		'pointerdown',
 		(e) => {
-			hover = undefined;
+			cancelHover();
 			start =
 				e.isPrimary && e.button === 0 ? { x: e.clientX, y: e.clientY, id: e.pointerId } : undefined;
 		},
@@ -212,6 +222,7 @@ export async function createViewer(
 				if (!start) clear();
 				canvas.style.cursor = 'grabbing';
 			} else if (!pinned && e.pointerType !== 'touch') {
+				clearTimeout(gapTimer);
 				hover = e;
 				schedule();
 			}
@@ -239,7 +250,7 @@ export async function createViewer(
 	function leave() {
 		if (!pinned) clear();
 	}
-	canvas.addEventListener('pointerleave', () => (hover = undefined), events);
+	canvas.addEventListener('pointerleave', cancelHover, events);
 	window.addEventListener('blur', leave, events);
 	canvas.addEventListener('wheel', clear, { ...events, passive: true });
 	function zoom(inward: boolean) {
@@ -284,7 +295,7 @@ export async function createViewer(
 	signal.addEventListener(
 		'abort',
 		() => {
-			hover = undefined;
+			cancelHover();
 			highlight();
 			cancelAnimationFrame(frame);
 			observer.disconnect();

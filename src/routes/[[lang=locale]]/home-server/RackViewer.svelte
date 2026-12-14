@@ -33,13 +33,29 @@
 
 	// A moving pointer can pass through previews. Once the part has settled,
 	// let the reader move onto the card and select its text.
+	let readable: HTMLElement | undefined;
 	function preview(node: HTMLElement) {
 		if (selected?.pinned) return;
-		const timer = setTimeout(() => node.classList.add('readable'), 250);
+		const timer = setTimeout(() => {
+			readable = node;
+			node.classList.add('readable');
+		}, 250);
 		return () => {
 			clearTimeout(timer);
+			readable = undefined;
 			node.classList.remove('readable');
 		};
+	}
+
+	// Only protect the diagonal path from the part to the settled card.
+	// Bound it to the first 64px and exclude horizontal and vertical sweeps.
+	function approachingPreview({ offsetX, offsetY }: PointerEvent) {
+		if (!readable || !selected) return false;
+		const { x, y } = selected;
+		const dx = readable.classList.contains('left') ? x - offsetX : offsetX - x;
+		const dy = readable.classList.contains('above') ? y - offsetY : offsetY - y;
+		const distance = Math.max(dx, dy);
+		return distance > 0 && distance <= 64 && distance <= 4 * Math.min(dx, dy);
 	}
 
 	function mount(canvas: HTMLCanvasElement) {
@@ -64,7 +80,8 @@
 				context,
 				bytes,
 				signal,
-				(value) => (selected = value)
+				(value) => (selected = value),
+				approachingPreview
 			);
 			if (signal.aborted) return;
 			viewer = result;
