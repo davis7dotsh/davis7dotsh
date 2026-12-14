@@ -45,7 +45,8 @@
 	"dependencies": {
 		"@vercel/analytics": "^2.0.1",
 		"neverthrow": "^8.2.0",
-		"three": "^0.187.0"
+		"three": "^0.187.0",
+		"three-mesh-bvh": "^0.10.1"
 	},
 	"imports": {
 		"#lib": "./src/lib/index.js",
