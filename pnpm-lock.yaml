@@ -17,6 +17,9 @@ importers:
       three:
         specifier: ^0.187.0
         version: 0.187.0
+      three-mesh-bvh:
+        specifier: ^0.10.1
+        version: 0.10.1(three@0.187.0)
     devDependencies:
       '@gltf-transform/core':
         specifier: ^4.5.1
@@ -2411,6 +2414,11 @@ packages:
   thread-stream@4.2.1:
     resolution: {integrity: sha512-Stg6edJXC/6/xqGwSXwFokrUhChJ18amEjpKH89WrQQ0oVFDF+pUUcTpiwWhFUrE89Vf16FBOlwhaw+lescxMQ==}
     engines: {node: '>=20'}
+
+  three-mesh-bvh@0.10.1:
+    resolution: {integrity: sha512-iFaMOwSfUV34x6t5b5rxjfQ/uiobViRUh2xEZhFsNjsFB20mYeNfSSkLgSibysLuxMA0yPXhSrXiTvZNBjKRIw==}
+    peerDependencies:
+      three: '>= 0.159.0'
 
   three@0.187.0:
     resolution: {integrity: sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==}
@@ -4970,6 +4978,10 @@ snapshots:
   thread-stream@4.2.1:
     dependencies:
       real-require: 1.0.0
+
+  three-mesh-bvh@0.10.1(three@0.187.0):
+    dependencies:
+      three: 0.187.0
 
   three@0.187.0: {}
 

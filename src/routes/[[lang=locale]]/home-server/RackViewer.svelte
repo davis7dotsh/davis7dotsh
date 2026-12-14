@@ -18,6 +18,30 @@
 	const product = $derived(products.find((p) => p.id === selected?.id));
 	const showingPhoto = $derived(photo || failed);
 
+	async function loadRack(signal: AbortSignal) {
+		const response = await fetch('/home-server/rack.glb.gz?v=2', { signal, priority: 'high' });
+		if (!response.ok || !response.body) throw new Error('Unable to load rack');
+		let body = response.body;
+		// A CDN can use gzip for the file itself or add a second transport layer.
+		if (response.headers.has('content-encoding')) {
+			const file = await response.arrayBuffer();
+			if (new DataView(file).getUint16(0) !== 0x1f8b) return file;
+			body = new Blob([file]).stream();
+		}
+		return new Response(body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+	}
+
+	// A moving pointer can pass through previews. Once the part has settled,
+	// let the reader move onto the card and select its text.
+	function preview(node: HTMLElement) {
+		if (selected?.pinned) return;
+		const timer = setTimeout(() => node.classList.add('readable'), 250);
+		return () => {
+			clearTimeout(timer);
+			node.classList.remove('readable');
+		};
+	}
+
 	function mount(canvas: HTMLCanvasElement) {
 		const controller = new AbortController();
 		const { signal } = controller;
@@ -31,9 +55,17 @@
 		};
 		canvas.addEventListener('webglcontextlost', fail, { signal });
 		async function load() {
-			const { createViewer } = await import('./viewer');
+			const context = canvas.getContext('webgl2', { alpha: true, antialias: true });
+			if (!context) return fail();
+			const [{ createViewer }, bytes] = await Promise.all([import('./viewer'), loadRack(signal)]);
 			if (signal.aborted) return;
-			const result = await createViewer(canvas, signal, (value) => (selected = value));
+			const result = await createViewer(
+				canvas,
+				context,
+				bytes,
+				signal,
+				(value) => (selected = value)
+			);
 			if (signal.aborted) return;
 			viewer = result;
 			viewer.layout(laptop);
@@ -152,7 +184,7 @@
 		{:else if !viewer}
 			<img
 				class="poster"
-				src="/home-server/rack-poster.webp"
+				src="/home-server/rack-poster.webp?v=2"
 				alt={tr('My home server rack')}
 				fetchpriority="high"
 			/>
@@ -167,9 +199,14 @@
 		></canvas>
 		{#if selected && product && !showingPhoto}
 			<aside
+				{@attach preview}
 				class={[
 					'inspector',
-					{ pinned: selected.pinned, left: selected.x > (stage?.clientWidth ?? 0) / 2 }
+					{
+						pinned: selected.pinned,
+						left: selected.x > (stage?.clientWidth ?? 0) / 2,
+						above: selected.y > (stage?.clientHeight ?? 0) / 2
+					}
 				]}
 				style:--x={selected.x + 'px'}
 				style:--y={selected.y + 'px'}
@@ -415,6 +452,19 @@
 		border: 1px solid var(--color-border-strong);
 		font-size: 0.875rem;
 		line-height: 1.5;
+	}
+	/* Keep horizontal and vertical sweeps clear of the preview. */
+	@media (min-width: 48.001rem) {
+		.inspector:not(.pinned) {
+			top: calc(var(--y) + 1.15rem);
+		}
+		.inspector.above:not(.pinned) {
+			top: auto;
+			bottom: calc(100% - var(--y) + 1.15rem);
+		}
+	}
+	.inspector:not(.pinned, .readable) {
+		pointer-events: none;
 	}
 	.inspector.left {
 		left: clamp(0.75rem, calc(var(--x) - 18.65rem), 100% - 18.25rem);

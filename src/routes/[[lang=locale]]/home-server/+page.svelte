@@ -9,6 +9,20 @@
 	const items = $derived(
 		products.filter((p) => (laptop ? !['eero', 'hub'].includes(p.id) : p.id !== 'laptop'))
 	);
+
+	// Native lazy loading can fetch the entire grid while the rack is downloading.
+	function revealImages(grid: HTMLUListElement) {
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (!entry.isIntersecting) return;
+				grid.classList.add('visible-images');
+				observer.disconnect();
+			},
+			{ rootMargin: '48px' }
+		);
+		observer.observe(grid);
+		return () => observer.disconnect();
+	}
 </script>
 
 <svelte:head>
@@ -20,7 +34,7 @@
 </svelte:head>
 
 {#snippet grid(list: Product[])}
-	<ul class="products">
+	<ul class="products" {@attach revealImages}>
 		{#each list as product (product.id)}
 			<li>
 				<a class="product" href={product.href} target="_blank" rel="noopener noreferrer">
@@ -185,6 +199,11 @@
 		place-items: center;
 		aspect-ratio: 1.52;
 		background: white;
+	}
+	@media (scripting: enabled) {
+		.products:not(.visible-images) .image img {
+			display: none;
+		}
 	}
 	.image img {
 		position: absolute;

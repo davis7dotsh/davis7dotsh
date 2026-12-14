@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { MeshBVH, acceleratedRaycast } from 'three-mesh-bvh';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { lighting } from './lighting';
@@ -25,41 +26,19 @@ function disposeMeshes(root: THREE.Object3D) {
 	}
 }
 
-async function loadRack(signal: AbortSignal) {
-	const response = await fetch('/home-server/rack.glb.gz', { signal });
-	if (!response.ok || !response.body) throw new Error('Unable to load rack');
-	// Some static hosts serve .gz with Content-Encoding, so fetch may already have inflated it.
-	const file = await response.arrayBuffer();
-	const bytes =
-		new DataView(file).getUint16(0) === 0x1f8b
-			? await new Response(
-					new Blob([file]).stream().pipeThrough(new DecompressionStream('gzip'))
-				).arrayBuffer()
-			: file;
-	return (await new GLTFLoader().parseAsync(bytes, '')).scene;
-}
-
 export async function createViewer(
 	canvas: HTMLCanvasElement,
+	context: WebGL2RenderingContext,
+	bytes: ArrayBuffer,
 	signal: AbortSignal,
 	select: (part: Selection | null) => void
 ) {
-	if (
-		!canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' })
-	) {
-		throw new Error('WebGL 2 unavailable');
-	}
-	const rack = await loadRack(signal);
+	const rack = (await new GLTFLoader().parseAsync(bytes, '')).scene;
 	if (signal.aborted) {
 		disposeMeshes(rack);
 		signal.throwIfAborted();
 	}
-	const renderer = new THREE.WebGLRenderer({
-		canvas,
-		alpha: true,
-		antialias: true,
-		powerPreference: 'low-power'
-	});
+	const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true });
 	renderer.toneMapping = THREE.ACESFilmicToneMapping;
 	renderer.toneMappingExposure = 1.08;
 	renderer.shadowMap.enabled = true;
@@ -77,12 +56,20 @@ export async function createViewer(
 	controls.zoomSpeed = 0.85;
 	// Render only on input. The model, light and shadows are stationary.
 	let frame = 0;
-	function draw() {
+	let dirty = false;
+	let hover: PointerEvent | undefined;
+	function schedule() {
 		if (frame) return;
 		frame = requestAnimationFrame(() => {
+			if (hover) inspect(hover, false);
+			if (dirty) renderer.render(scene, camera);
+			dirty = false;
 			frame = 0;
-			renderer.render(scene, camera);
 		});
+	}
+	function draw() {
+		dirty = true;
+		schedule();
 	}
 	controls.addEventListener('change', draw);
 	// Each preset fits the selected shelf in both portrait and landscape.
@@ -119,6 +106,7 @@ export async function createViewer(
 		draw();
 	}
 
+	const highlights = new Map<THREE.MeshStandardMaterial, THREE.MeshStandardMaterial>();
 	const owners = new Map<
 		THREE.Mesh,
 		{ part: THREE.Object3D; original: THREE.MeshStandardMaterial }
@@ -137,18 +125,18 @@ export async function createViewer(
 	let active: THREE.Object3D | undefined;
 	let pinned = false;
 	let dismissed: THREE.Object3D | undefined;
-	let hoverTimer: ReturnType<typeof setTimeout> | undefined;
 	function highlight(next?: THREE.Object3D) {
 		if (next === active) return;
 		for (const [mesh, { part, original }] of owners) {
-			if (part === active) {
-				if (mesh.material instanceof THREE.Material) mesh.material.dispose();
-				mesh.material = original;
-			}
+			if (part === active) mesh.material = original;
 			if (part === next) {
-				const lit = original.clone();
-				lit.emissive.add(new THREE.Color(0x566e95));
-				lit.color.multiply(new THREE.Color(0xbcdcff));
+				let lit = highlights.get(original);
+				if (!lit) {
+					lit = original.clone();
+					lit.emissive.add(new THREE.Color(0x566e95));
+					lit.color.multiply(new THREE.Color(0xbcdcff));
+					highlights.set(original, lit);
+				}
 				mesh.material = lit;
 			}
 		}
@@ -156,41 +144,40 @@ export async function createViewer(
 		draw();
 	}
 	function clear() {
-		clearTimeout(hoverTimer);
+		hover = undefined;
+		dismissed = undefined;
 		highlight();
 		pinned = false;
 		canvas.style.cursor = 'grab';
 		select(null);
 	}
+	let visibleParts: THREE.Object3D[] = [];
 	function layout(laptop: boolean) {
 		clear();
 		for (const part of rack.children) {
 			part.visible = !part.userData.layout || part.userData.layout === (laptop ? 'laptop' : 'eero');
 		}
+		visibleParts = rack.children.filter((part) => part.visible);
 		renderer.shadowMap.needsUpdate = true;
 		draw();
 	}
 	const ray = new THREE.Raycaster();
+	ray.firstHitOnly = true;
+	const pointer = new THREE.Vector2();
 	function hit(event: PointerEvent) {
 		const rect = canvas.getBoundingClientRect();
 		const x = event.clientX - rect.left,
 			y = event.clientY - rect.top;
 		// Input can arrive after a camera change but before the next render.
 		camera.updateMatrixWorld();
-		ray.setFromCamera(
-			new THREE.Vector2((2 * x) / rect.width - 1, 1 - (2 * y) / rect.height),
-			camera
-		);
-		const first = ray.intersectObjects(
-			rack.children.filter((p) => p.visible),
-			true
-		)[0];
+		ray.setFromCamera(pointer.set((2 * x) / rect.width - 1, 1 - (2 * y) / rect.height), camera);
+		const first = ray.intersectObjects(visibleParts)[0];
 		const owner = first?.object instanceof THREE.Mesh ? owners.get(first.object)?.part : undefined;
 		const product = products.find((p) => p.id === owner?.userData.part);
 		return owner && product ? { owner, product, x, y } : null;
 	}
 	function inspect(event: PointerEvent, pin: boolean) {
-		clearTimeout(hoverTimer);
+		hover = undefined;
 		const found = hit(event);
 		if (!pin && dismissed && found?.owner === dismissed) return;
 		dismissed = undefined;
@@ -199,16 +186,11 @@ export async function createViewer(
 			return;
 		}
 		if (!pin && found?.owner === active) return;
-		function show() {
-			if (!found || (pin && pinned && found.owner === active)) return clear();
-			highlight(found.owner);
-			pinned = pin;
-			canvas.style.cursor = 'pointer';
-			select({ id: found.product.id, x: found.x, y: found.y, pinned });
-		}
-		// Keep the card still and allow crossing other meshes on the way to it.
-		if (!pin && active) hoverTimer = setTimeout(show, 140);
-		else show();
+		if (!found || (pin && pinned && found.owner === active)) return clear();
+		highlight(found.owner);
+		pinned = pin;
+		canvas.style.cursor = 'pointer';
+		select({ id: found.product.id, x: found.x, y: found.y, pinned });
 	}
 
 	let start: { x: number; y: number; id: number } | undefined;
@@ -216,6 +198,7 @@ export async function createViewer(
 	canvas.addEventListener(
 		'pointerdown',
 		(e) => {
+			hover = undefined;
 			start =
 				e.isPrimary && e.button === 0 ? { x: e.clientX, y: e.clientY, id: e.pointerId } : undefined;
 		},
@@ -228,7 +211,10 @@ export async function createViewer(
 				if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 4) start = undefined;
 				if (!start) clear();
 				canvas.style.cursor = 'grabbing';
-			} else if (!pinned && e.pointerType !== 'touch') inspect(e, false);
+			} else if (!pinned && e.pointerType !== 'touch') {
+				hover = e;
+				schedule();
+			}
 		},
 		events
 	);
@@ -250,7 +236,11 @@ export async function createViewer(
 		},
 		events
 	);
-	canvas.addEventListener('pointerleave', () => clearTimeout(hoverTimer), events);
+	function leave() {
+		if (!pinned) clear();
+	}
+	canvas.addEventListener('pointerleave', () => (hover = undefined), events);
+	window.addEventListener('blur', leave, events);
 	canvas.addEventListener('wheel', clear, { ...events, passive: true });
 	function zoom(inward: boolean) {
 		clear();
@@ -270,9 +260,13 @@ export async function createViewer(
 		events
 	);
 
+	let width = 0,
+		height = 0;
 	function resize() {
 		const { clientWidth: w, clientHeight: h } = canvas;
-		if (!w || !h) return;
+		if (!w || !h || (w === width && h === height)) return;
+		width = w;
+		height = h;
 		const previous = distance();
 		camera.aspect = w / h;
 		camera.updateProjectionMatrix();
@@ -281,44 +275,51 @@ export async function createViewer(
 			.multiplyScalar(distance() / previous)
 			.add(controls.target);
 		controls.update();
-		renderer.setPixelRatio(
-			Math.min(Math.max(window.devicePixelRatio, 1.5), 2, Math.sqrt(5_000_000 / (w * h)))
-		);
-		renderer.setSize(w, h, false);
+		const ratio = Math.min(window.devicePixelRatio, 2, Math.sqrt(2_000_000 / (w * h)));
+		renderer.setDrawingBufferSize(w, h, ratio);
 		clear();
 		draw();
 	}
 	const observer = new ResizeObserver(resize);
-	observer.observe(canvas);
-	resize();
-	setView();
-	layout(false);
 	signal.addEventListener(
 		'abort',
 		() => {
-			clearTimeout(hoverTimer);
+			hover = undefined;
 			highlight();
 			cancelAnimationFrame(frame);
 			observer.disconnect();
 			controls.dispose();
 			disposeLighting();
+			for (const material of highlights.values()) material.dispose();
 			disposeMeshes(scene);
 			renderer.dispose();
 		},
 		{ once: true }
 	);
+	// Index dense meshes while the GPU compiles shaders. Preserve the model's
+	// triangle order so picking doesn't change how overlapping surfaces render.
+	const compiled = renderer.compileAsync(scene, camera);
+	for (const mesh of owners.keys()) {
+		const { geometry } = mesh;
+		if ((geometry.index?.count ?? 0) < 3000) continue;
+		geometry.boundsTree ??= new MeshBVH(geometry, { indirect: true, targetLeafSize: 32 });
+		mesh.raycast = acceleratedRaycast;
+	}
+	await compiled;
+	signal.throwIfAborted();
+	observer.observe(canvas);
+	resize();
+	setView();
 	return {
 		setView,
 		zoom,
 		layout,
 		clear,
-		leave() {
-			dismissed = undefined;
-			if (!pinned) clear();
-		},
+		leave,
 		dismiss() {
-			dismissed = active;
+			const previous = active;
 			clear();
+			dismissed = previous;
 		}
 	};
 }

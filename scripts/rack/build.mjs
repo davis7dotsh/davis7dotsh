@@ -3,10 +3,10 @@ import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import * as THREE from 'three';
-import { Document, NodeIO } from '@gltf-transform/core';
+import { Document, NodeIO, VertexLayout } from '@gltf-transform/core';
 import { EXTTextureWebP, KHRMeshQuantization } from '@gltf-transform/extensions';
 import { dedup, quantize, reorder } from '@gltf-transform/functions';
-import { MeshoptEncoder } from 'meshoptimizer/encoder';
+import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import frame from './frame.mjs';
 import network from './network.mjs';
 import compute from './compute.mjs';
@@ -17,6 +17,11 @@ const root = new THREE.Group();
 for (const build of [frame, network, compute, roof, wiring]) build(root);
 root.updateMatrixWorld();
 
+// Register WebP before dedup() checks image dimensions. Separate streams keep
+// Three from uploading a copy of the mixed buffer for each component type.
+const io = new NodeIO()
+	.registerExtensions([KHRMeshQuantization, EXTTextureWebP])
+	.setVertexLayout(VertexLayout.SEPARATE);
 const doc = new Document();
 const scene = doc.createScene();
 const buffer = doc.createBuffer();
@@ -24,7 +29,10 @@ doc.createExtension(EXTTextureWebP).setRequired(true);
 const textures = new Map();
 function image(map) {
 	if (!textures.has(map.image)) {
-		const bytes = map.image.toBuffer('image/webp', 93);
+		// Repeated grilles and other flat artwork often compress better losslessly.
+		const lossless = map.image.toBuffer('image/webp', 100);
+		const lossy = map.image.toBuffer('image/webp', 88);
+		const bytes = lossless.length <= lossy.length ? lossless : lossy;
 		textures.set(map.image, doc.createTexture().setImage(bytes).setMimeType('image/webp'));
 	}
 	return textures.get(map.image);
@@ -232,22 +240,44 @@ let offset = 0;
 function attribute(type, array) {
 	return doc.createAccessor().setType(type).setArray(array).setBuffer(buffer);
 }
+
+// Reduce subdivisions after the bake. Constrain edge collapses to 0.05 mm,
+// preserving borders, bevel normals and the shading on dark panels.
+await MeshoptSimplifier.ready;
+function simplify(indices, positions, normals, colors) {
+	const attributes = new Float32Array(normals.length * 2);
+	for (let i = 0; i < normals.length; i += 3) {
+		for (let j = 0; j < 3; j++) {
+			attributes[2 * i + j] = normals[i + j];
+			attributes[2 * i + 3 + j] = Math.sqrt(colors[i + j]);
+		}
+	}
+	const [faces] = MeshoptSimplifier.simplifyWithAttributes(
+		indices,
+		positions,
+		3,
+		attributes,
+		6,
+		[0.1, 0.1, 0.1, 1, 1, 1],
+		null,
+		0,
+		0.00005,
+		['LockBorder', 'ErrorAbsolute']
+	);
+	return faces;
+}
+
 for (const [owner, parts] of batches) {
 	const mesh = doc.createMesh();
 	for (const [material, batch] of parts) {
+		const positions = Float32Array.from(batch.points, (x) => x / 1000);
+		const indices = new Uint32Array(batch.faces);
 		const colors = batch.colors.map((c, i) => c * (ao ? ao[offset + Math.floor(i / 3)] / 255 : 1));
 		offset += batch.points.length / 3;
 		const primitive = doc
 			.createPrimitive()
 			.setMaterial(material)
-			.setIndices(attribute('SCALAR', new Uint32Array(batch.faces)))
-			.setAttribute(
-				'POSITION',
-				attribute(
-					'VEC3',
-					Float32Array.from(batch.points, (x) => x / 1000)
-				)
-			)
+			.setAttribute('POSITION', attribute('VEC3', positions))
 			.setAttribute('NORMAL', attribute('VEC3', new Float32Array(batch.normals)))
 			.setAttribute('COLOR_0', attribute('VEC3', new Float32Array(colors)));
 		if (
@@ -256,6 +286,10 @@ for (const [owner, parts] of batches) {
 			material.getEmissiveTexture()
 		) {
 			primitive.setAttribute('TEXCOORD_0', attribute('VEC2', new Float32Array(batch.uv)));
+			primitive.setIndices(attribute('SCALAR', indices));
+		} else {
+			const faces = simplify(indices, positions, batch.normals, colors);
+			primitive.setIndices(attribute('SCALAR', faces));
 		}
 		mesh.addPrimitive(primitive);
 	}
@@ -273,12 +307,12 @@ await doc.transform(
 	reorder({ encoder: MeshoptEncoder }),
 	quantize({
 		quantizePosition: 16,
+		quantizeNormal: 8,
 		quantizeColor: 12,
 		quantizeTexcoord: 16,
 		quantizationVolume: 'scene'
 	})
 );
-const io = new NodeIO().registerExtensions([KHRMeshQuantization, EXTTextureWebP]);
 const glb = await io.writeBinary(doc);
 const compressed = gzipSync(glb, { level: 9 });
 writeFileSync('static/home-server/rack.glb.gz', compressed);
