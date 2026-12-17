@@ -4,6 +4,23 @@
 
 	let { items, offset = 0 }: { items: Product[]; offset?: number } = $props();
 
+	// Native lazy loading alone starts several rows while the 3D rack is downloading.
+	let observer: IntersectionObserver | undefined;
+	function revealImage(frame: HTMLElement) {
+		const images = (observer ??= new IntersectionObserver(
+			(entries, self) => {
+				for (const entry of entries) {
+					if (!entry.isIntersecting) continue;
+					entry.target.classList.add('revealed');
+					self.unobserve(entry.target);
+				}
+			},
+			{ rootMargin: '96px' }
+		));
+		images.observe(frame);
+		return () => images.unobserve(frame);
+	}
+
 	type Tone = 'cream' | 'ink' | 'blue';
 	const tones: Tone[] = ['cream', 'ink', 'blue'];
 
@@ -21,7 +38,7 @@
 				target="_blank"
 				rel="noopener noreferrer"
 			>
-				<span class="product-image">
+				<span class="product-image" {@attach revealImage}>
 					<img src={product.image} alt="" loading="lazy" decoding="async" />
 				</span>
 
@@ -79,6 +96,12 @@
 		background: #fff;
 		border: 1px solid var(--line);
 		overflow: hidden;
+	}
+
+	@media (scripting: enabled) {
+		.product-image:not(.revealed) img {
+			display: none;
+		}
 	}
 
 	.product-image img {
