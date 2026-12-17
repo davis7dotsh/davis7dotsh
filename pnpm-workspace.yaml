@@ -1,3 +1,8 @@
 allowBuilds:
   esbuild: true
   tree-sitter-python: false
+
+# The Vercel file tracer still pulls in vulnerable tar 7 releases.
+overrides:
+  '@mapbox/node-pre-gyp>tar': ^8.1.9
+  'glob>minimatch': ^11.0.13

@@ -1,5 +1,3 @@
-import { aiSnapshots, latestAiSnapshot } from './ai/manifest.ts';
-
 type SeoConfig = {
 	title: string;
 	description: string;
@@ -11,22 +9,10 @@ const origin = 'https://www.davis7.sh';
 
 const defaultSeo: SeoConfig = {
 	title: 'Ben Davis',
-	description: "Developer, YouTuber, and Theo's manager. Based in SF",
+	description: 'AI and tech YouTuber. Co-host of the NerdSnipe podcast.',
 	path: '/',
 	image: '/og/home.png'
 };
-
-const aiDescriptions =
-	"Rankings and notes on the AI models, harnesses, and subscriptions I'm using.";
-
-function aiSnapshotSeo(slug: string, label: string): SeoConfig {
-	return {
-		title: `State of AI Rankings - ${label}`,
-		description: aiDescriptions,
-		path: `/ai/${slug}`,
-		image: `/og/ai-${slug}.png`
-	};
-}
 
 const seoByPath: Record<string, SeoConfig> = {
 	'/': defaultSeo,
@@ -54,18 +40,6 @@ const seoByPath: Record<string, SeoConfig> = {
 		path: '/sponsors',
 		image: '/og/sponsors.png'
 	},
-	'/ai': {
-		title: 'State of AI Rankings - Ben Davis',
-		description: aiDescriptions,
-		path: '/ai',
-		image: latestAiSnapshot ? `/og/ai-${latestAiSnapshot.slug}.png` : defaultSeo.image
-	},
-	...Object.fromEntries(
-		aiSnapshots.map((snapshot) => [
-			`/ai/${snapshot.slug}`,
-			aiSnapshotSeo(snapshot.slug, snapshot.label)
-		])
-	),
 	'/macos': {
 		title: 'macOS Power User Setup - Ben Davis',
 		description: 'Karabiner, Raycast, Rectangle, and small config commands for a faster Mac.',
@@ -80,7 +54,7 @@ const seoByPath: Record<string, SeoConfig> = {
 	},
 	'/karabiner': {
 		title: 'Karabiner Config - Ben Davis',
-		description: 'My hyper key config and keybinding visualizer.',
+		description: 'My Hyper key rule, keybindings, and Raycast shortcuts.',
 		path: '/karabiner',
 		image: '/og/karabiner.png'
 	},

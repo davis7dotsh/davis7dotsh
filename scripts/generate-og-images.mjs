@@ -23,8 +23,8 @@ const specs = [
 		source: 'home-bg.png',
 		title: 'Ben Davis',
 		kicker: 'davis7.sh',
-		description: "Developer, YouTuber, and Theo's manager. Based in SF",
-		receipt: ['Developer', 'YouTuber', "Theo's Manager", 'SF'],
+		description: 'AI and tech YouTuber. Co-host of the NerdSnipe podcast.',
+		receipt: ['YouTube', 'NerdSnipe', 'Substack'],
 		artifact: 'Directory'
 	},
 	{
@@ -33,26 +33,8 @@ const specs = [
 		title: 'Sponsors',
 		kicker: 'davis7.sh/sponsors',
 		description: 'The companies backing my work and videos.',
-		receipt: ['Agentuity', 'Daytona', 'Railway', 'Greptile', 'Upstash', 'WorkOS'],
+		receipt: ['Firecrawl', 'Daytona', 'Railway', 'Greptile', 'Upstash', 'WorkOS'],
 		artifact: 'Ledger'
-	},
-	{
-		slug: 'ai-may-5-2026',
-		source: 'ai-bg.png',
-		title: 'State of AI Rankings',
-		kicker: 'May 5, 2026',
-		description: "Models, harnesses, and subscriptions I'm using.",
-		receipt: ['Models', 'Harnesses', 'Subscriptions', 'Snapshot'],
-		artifact: 'Ranking'
-	},
-	{
-		slug: 'ai-march-25-2026',
-		source: 'ai-bg.png',
-		title: 'State of AI Rankings',
-		kicker: 'March 25, 2026',
-		description: "Models, harnesses, and subscriptions I'm using.",
-		receipt: ['Models', 'Harnesses', 'Subscriptions', 'Snapshot'],
-		artifact: 'Ranking'
 	},
 	{
 		slug: 'macos',
@@ -76,7 +58,7 @@ const specs = [
 		source: 'karabiner-bg.png',
 		title: 'Karabiner Config',
 		kicker: 'davis7.sh/karabiner',
-		description: 'Hyper key config and keybinding visualizer.',
+		description: 'Hyper key rule, keybindings, and Raycast shortcuts.',
 		receipt: ['Caps Lock -> Hyper', 'Hyper + HJKL', 'Cmd Shortcuts', 'JSON'],
 		artifact: 'Keymap'
 	},

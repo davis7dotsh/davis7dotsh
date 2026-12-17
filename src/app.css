@@ -72,8 +72,6 @@
 	--color-link: var(--color-paper);
 	--color-link-hover: var(--color-accent-blue);
 	--grid-color: rgba(255, 255, 255, 0.018);
-	--social-link-color: var(--color-text-subtle);
-	--social-link-hover: var(--color-paper);
 	--youtube-play-color: var(--color-ink);
 	--shadow-surface: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
 	--shadow-sheet: 0 24px 80px rgba(0, 0, 0, 0.32);
@@ -112,8 +110,6 @@ html[data-theme='light'] {
 	--color-link: #0b0d10;
 	--color-link-hover: #1d4ed8;
 	--grid-color: rgba(11, 13, 16, 0.022);
-	--social-link-color: var(--color-text-subtle);
-	--social-link-hover: var(--color-text);
 	--youtube-play-color: #ffffff;
 	--shadow-surface: 0 1px 0 rgba(255, 255, 255, 0.72) inset;
 	--shadow-sheet: 0 18px 60px rgba(11, 13, 16, 0.08);
@@ -156,13 +152,6 @@ body::before {
 *::before,
 *::after {
 	border-radius: 0 !important;
-}
-
-.social-link {
-	@apply flex h-11 w-11 items-center justify-center;
-
-	color: var(--social-link-color);
-	transition: color 160ms ease;
 }
 
 .brand-link,
@@ -223,44 +212,8 @@ body::before {
 	border: 1px solid var(--color-border);
 }
 
-.resource-card {
-	@apply block p-4 text-left;
-
-	background: var(--color-surface);
-	border: 1px solid var(--color-border);
-	box-shadow: var(--shadow-surface);
-	transition:
-		background-color 160ms ease,
-		border-color 160ms ease,
-		box-shadow 160ms ease,
-		transform 160ms ease;
-}
-
-.resource-card:hover {
-	background: var(--color-surface-elevated);
-	border-color: var(--color-border-strong);
-	transform: translateY(-1px);
-}
-
-.home-link-list .resource-card {
-	background: transparent;
-	border-color: transparent;
-	box-shadow: none;
-}
-
-.home-link-list .resource-card:hover {
-	background: var(--color-surface-elevated);
-	border-color: var(--color-border-strong);
-	box-shadow: var(--shadow-surface);
-}
-
-.headline-text,
-.resource-title {
+.headline-text {
 	color: var(--color-text);
-}
-
-.resource-subtitle {
-	color: var(--color-text-subtle);
 }
 
 .muted-text {
@@ -288,7 +241,6 @@ body::before {
 
 .button:focus-visible,
 .icon-button:focus-visible,
-.resource-card:focus-visible,
 .brand-link:focus-visible,
 .back-link:focus-visible,
 input:focus-visible {
@@ -475,8 +427,4 @@ input:focus-visible {
 	.animate-fade-in-up {
 		animation: none;
 	}
-}
-
-.social-link:hover {
-	color: var(--social-link-hover);
 }

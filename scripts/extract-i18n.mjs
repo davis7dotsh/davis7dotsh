@@ -1,3 +1,4 @@
+import { resources } from '../src/lib/mosaic/content.ts';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { parse } from 'svelte/compiler';
@@ -62,17 +63,14 @@ function collectData(value, key, file) {
 	else if (value && typeof value === 'object')
 		Object.entries(value).forEach(([name, child]) => collectData(child, name, file));
 }
-for (const file of readdirSync('src/lib/ai/data').filter((file) => file.endsWith('.json'))) {
-	collectData(JSON.parse(readFileSync(`src/lib/ai/data/${file}`, 'utf8')), '', file);
-}
+collectData(resources, '', 'src/lib/mosaic/content.ts');
 collectData([products, secondary], '', 'src/routes/[[lang=locale]]/home-server/inventory.ts');
-for (const path of [...localizedPagePaths, '/ai', '/og']) {
+for (const path of [...localizedPagePaths, '/og']) {
 	const { title, description } = getSeo(path);
 	add(title, 'src/lib/seo.ts');
 	add(description, 'src/lib/seo.ts');
 }
-for (const text of ['Hover or focus a key', 'Hover or focus a key to see the keybinding'])
-	add(text, 'Keyboard.svelte');
+for (const text of ['Copy', 'Copy rule', 'Copied', 'Retry copy']) add(text, 'Copy controls');
 writeFileSync(catalogPath, JSON.stringify(catalog, null, '\t') + '\n');
 writeFileSync(metadataPath, JSON.stringify(metadata, null, '\t') + '\n');
 console.log(`Found ${discovered.size} source messages.`);

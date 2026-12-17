@@ -1,151 +1,479 @@
 <script lang="ts">
-	import { tr, localizePath } from '#lib/i18n/index.ts';
 	import RichText from '#lib/components/RichText.svelte';
-	import SocialLinks from '#lib/components/SocialLinks.svelte';
-	import CodeSnippet from '#lib/components/CodeSnippet.svelte';
+	import { tr, localizePath } from '#lib/i18n/index.ts';
+
+	import CodeBlock from '#lib/mosaic/CodeBlock.svelte';
+
+	const inlineKey = { tag: 'code', attributes: { class: 'keycap keycap--inline' } } as const;
 
 	const ghosttyContent = `---
 description: Help make changes to my terminal emulator
 agent: build
 ---
 
-Run "ghostty +show-config --default --docs" to see the full guide on how to configure my terminal emulator Ghostty. In this session I want you to help me get it configured. When I tell you to make a change, reference the docs on how to do it, and then write the changes to: "~/Library/Application Support/com.mitchellh.ghostty/config"`;
+Run "ghostty +show-config --default --docs" and check the relevant settings before editing my Ghostty config at "~/Library/Application Support/com.mitchellh.ghostty/config".`;
 
 	const cursorContent = `---
-description: Help fine tune my Cursor keybindings
+description: Help fine-tune my Cursor keybindings
 agent: build
 ---
 
-My Cursor (VSCode) keybindings are located at: "~/Library/Application Support/Cursor/User/keybindings.json". In this session your job is to help me fine tune them.`;
+Update my Cursor keybindings in "~/Library/Application Support/Cursor/User/keybindings.json" as requested.`;
 
 	const tmuxContent = `---
-description: Help fine tune tmux config
+description: Help fine-tune tmux config
 agent: build
 ---
 
-My tmux config is located at: ~/.tmux.conf Your job is to make the changes I describe to that config file. Every time you make a change, make sure to end by giving me the command I need to restart my current tmux instance and use the changes immediately`;
+Edit ~/.tmux.conf as requested. After each change, give me the command to reload the configuration in my current session.`;
+
+	const configs = [
+		{
+			name: 'Ghostty',
+			path: '~/.opencode/command/ghostty.md',
+			content: ghosttyContent
+		},
+		{
+			name: 'Cursor',
+			path: '~/.opencode/command/cursor.md',
+			content: cursorContent
+		},
+		{
+			name: 'tmux',
+			path: '~/.opencode/command/tmux.md',
+			content: tmuxContent
+		}
+	] as const;
 </script>
 
-<svelte:head>
-	<title>{tr('Ben Davis - macOS Power User Setup')}</title>
-	<meta
-		name="description"
-		content={tr(
-			'My complete macOS setup for power user productivity with Karabiner, Raycast, Rectangle, and custom configs'
+<div class="m-grid mac-grid">
+	<section class="m-tile m-tile--cream m-span-7 intro-tile" aria-labelledby="intro-title">
+		<span class="m-eyebrow">{tr('01 / Apps')}</span>
+		<div class="intro-copy">
+			<h2 id="intro-title" class="tile-title">{tr('Keyboard shortcuts')}</h2>
+			<p>
+				{tr(
+					'I wanted to move around my Mac as quickly as I could on Linux. These are the three apps I use most.'
+				)}
+			</p>
+			<ul class="tool-list">
+				<li>
+					<a
+						class="m-link"
+						href="https://karabiner-elements.pqrs.org/"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Karabiner-Elements <span aria-hidden="true">↗</span>
+						<span class="sr-only"> {tr('(opens in a new tab)')}</span>
+					</a>
+					<span class="tool-note">
+						<a class="m-link" href={localizePath('/karabiner')}>{tr('My config →')}</a>
+					</span>
+				</li>
+				<li>
+					<a
+						class="m-link"
+						href="https://www.raycast.com/"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Raycast <span aria-hidden="true">↗</span>
+						<span class="sr-only"> {tr('(opens in a new tab)')}</span>
+					</a>
+				</li>
+				<li>
+					<a
+						class="m-link"
+						href="https://rectangleapp.com/"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Rectangle <span aria-hidden="true">↗</span>
+						<span class="sr-only"> {tr('(opens in a new tab)')}</span>
+					</a>
+				</li>
+			</ul>
+		</div>
+		<p class="tile-foot">
+			{tr(
+				'Rectangle handles windows. Karabiner gives me a Hyper key. Raycast is the launcher for everything else.'
+			)}
+		</p>
+	</section>
+
+	<section class="m-tile m-tile--blue m-span-5 key-tile" aria-label={tr('Hyper key diagram')}>
+		<span class="m-eyebrow">{tr('Shortcut / Hyper key')}</span>
+		<div class="key-flow">
+			<span class="keycap">Caps Lock</span>
+			<span class="key-arrow" aria-hidden="true">→</span>
+			<span class="key-cluster">
+				<span class="keycap">⌃</span>
+				<span class="keycap">⌥</span>
+				<span class="keycap">⇧</span>
+				<span class="keycap">⌘</span>
+			</span>
+		</div>
+		<div class="key-notes">
+			<p><strong>{tr('Tap')}</strong> {tr('= Escape')}</p>
+			<p><strong>{tr('Hold')}</strong> {tr('= Control + Option + Shift + Command')}</p>
+		</div>
+		<p class="key-foot">
+			<RichText
+				message="In Rectangle, <s0>⌃⌥↩</s0> maximizes and centers a window."
+				elements={[inlineKey]}
+			/>
+		</p>
+	</section>
+
+	<section
+		class="m-tile m-tile--cream m-span-5 tablet-wide quote-tile"
+		aria-label={tr('Window management')}
+	>
+		<span class="m-eyebrow">{tr('Window management')}</span>
+		<p class="pull-quote">
+			<RichText
+				message="I skip Spaces and native full screen. I maximize windows with Rectangle and switch apps with <s0>Cmd + Tab</s0> or Raycast."
+				elements={[{ tag: 'code', attributes: { class: 'keycap' } }]}
+			/>
+		</p>
+	</section>
+
+	<section class="m-tile m-tile--ink m-span-4 karabiner-tile" aria-labelledby="karabiner-title">
+		<span class="m-eyebrow">Karabiner-Elements</span>
+		<div class="body-copy">
+			<h2 id="karabiner-title" class="tile-title">{tr('The Hyper key')}</h2>
+			<p>
+				{tr(
+					'Hyper gives me a set of shortcuts that rarely overlap with an app’s own bindings. I use Hyper + J and Hyper + K to page down and up.'
+				)}
+			</p>
+		</div>
+		<a class="m-link tile-link" href={localizePath('/karabiner')}>
+			{tr('View the rule')} <span aria-hidden="true">→</span>
+		</a>
+	</section>
+
+	<section class="m-tile m-tile--blue m-span-3 raycast-tile" aria-labelledby="raycast-title">
+		<span class="m-eyebrow">Raycast</span>
+		<div class="body-copy">
+			<h2 id="raycast-title" class="tile-title">{tr('Hyper + Space')}</h2>
+			<p>
+				{tr(
+					'I press Caps Lock + Space to open Raycast. For apps I use all day, I assign shortcuts in Raycast so I can jump straight to them.'
+				)}
+			</p>
+		</div>
+		<a class="m-link tile-link" href={localizePath('/karabiner')}>
+			{tr('App shortcuts')} <span aria-hidden="true">→</span>
+		</a>
+	</section>
+</div>
+
+<div class="m-section-head">
+	<div class="m-section-title">
+		<span class="m-section-index">02</span>
+		<h2>{tr('OpenCode commands')}</h2>
+	</div>
+	<p class="m-section-note">{configs.length} {tr('Markdown files')}</p>
+</div>
+
+<div class="m-tile m-tile--ink config-intro">
+	<p>
+		{tr(
+			'I use these OpenCode commands to edit my Ghostty, Cursor, and tmux settings. Save each Markdown file at the path shown.'
 		)}
-	/>
-</svelte:head>
+	</p>
+</div>
 
-<main class="z-10 px-3 text-center">
-	<article class="content-sheet prose mb-8 pb-16 text-left">
-		<a href={localizePath('/')} class="back-link mb-8">{tr('← Back')}</a>
+<div class="config-rows">
+	{#each configs as config, i (config.name)}
+		<div class="m-grid config-row">
+			<section class="m-tile m-tile--cream m-span-4 config-meta" aria-labelledby={`config-${i}`}>
+				<span class="m-eyebrow">{String(i + 1).padStart(2, '0')} {tr('/ Command file')}</span>
+				<div class="config-meta-main">
+					<h3 id={`config-${i}`} class="config-name">{config.name}</h3>
+					<p class="config-path">{config.path}</p>
+				</div>
+				<span class="config-arrow" aria-hidden="true">↘</span>
+			</section>
 
-		<h1 class="mb-8">{tr('macOS Power User Setup')}</h1>
+			<section
+				class="m-tile m-tile--ink m-span-8 config-code"
+				aria-label={`${config.name} config snippet`}
+			>
+				<CodeBlock content={config.content} label={config.name} />
+			</section>
+		</div>
+	{/each}
+</div>
 
-		<p>
-			{tr(
-				"I've set up my Mac so that it is as fast to navigate through and work on as Linux. The main things I did this with are:"
-			)}
-		</p>
+<div class="m-tile m-tile--blue closing-tile">
+	<p>
+		<RichText
+			message="In OpenCode, run <s0>/tmux</s0> and describe the tmux setting you want to change."
+			elements={[inlineKey]}
+		/>
+	</p>
+</div>
 
-		<ul>
-			<li>
-				<a href="https://karabiner-elements.pqrs.org/" target="_blank" rel="noopener noreferrer">
-					{tr('Karabiner Elements')}
-				</a>
-				{tr('(breakdown')} <a href={localizePath('/karabiner')}>{tr('here')}</a>)
-			</li>
-			<li>
-				<a href="https://www.raycast.com/" target="_blank" rel="noopener noreferrer">
-					{tr('Raycast')}
-				</a>
-			</li>
-			<li>
-				<a href="https://rectangleapp.com/" target="_blank" rel="noopener noreferrer">
-					{tr('Rectangle')}
-				</a>
-			</li>
-		</ul>
+<style>
+	.mac-grid {
+		margin-top: 10px;
+	}
 
-		<p>
-			<RichText
-				message={'Starting with the simplest one, Rectangle is just my window manager. I really only ever use the binding <s0>left_option + left_control + enter</s0> for full-screening and centering a window.'}
-				elements={[{ tag: 'code', attributes: {} }]}
-			/>
-		</p>
+	.tile-title {
+		margin: 0;
+		font-size: clamp(1.5rem, 2.2vw, 2rem);
+		font-weight: 600;
+		line-height: 1;
+		letter-spacing: -0.04em;
+	}
 
-		<p>
-			<RichText
-				message={'<s0>The key to all of this is never ever use the desktops or built in full screen of macOS. This will massively slow down your jumping between apps, just fullscreen them and jump around with <s1>cmd + tab</s1> and the Raycast opening shortcuts.</s0>'}
-				elements={[
-					{ tag: 'strong', attributes: {} },
-					{ tag: 'code', attributes: {} }
-				]}
-			/>
-		</p>
+	.intro-tile {
+		gap: 26px;
+	}
 
-		<p>
-			<RichText
-				message={'The next key piece is Karabiner Elements. I use this to make a <s0>hyper key</s0> on caps lock. I have it bound so that if you tap it, it presses escape, and if you press it with something else it acts as <s1>control + option + shift + command</s1>. This is insanely powerful for navigation and work, especially when combined with Raycast.'}
-				elements={[
-					{ tag: 'strong', attributes: {} },
-					{ tag: 'code', attributes: {} }
-				]}
-			/>
-		</p>
+	.intro-copy {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
 
-		<p>
-			<RichText
-				message={'I have Raycast bound to <s0>hyper + space</s0> (which is really <s1>caps lock + space</s1>). Then in Raycast if you search extensions, then search for an application, then you can set a keybinding for it. Mine are all hyper + something. You can see them all <s2>here</s2>.'}
-				elements={[
-					{ tag: 'code', attributes: {} },
-					{ tag: 'code', attributes: {} },
-					{ tag: 'a', attributes: { href: '/karabiner' } }
-				]}
-			/>
-		</p>
+	.intro-copy p,
+	.body-copy p,
+	.config-intro p,
+	.closing-tile p {
+		margin: 0;
+		font-size: 0.9375rem;
+		line-height: 1.55;
+	}
 
-		<h2>{tr('Super Easy Configs')}</h2>
+	.tool-list {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		margin: 2px 0 0;
+		padding: 0;
+		list-style: none;
+		font-size: 0.9375rem;
+		font-weight: 500;
+	}
 
-		<p>
-			{tr(
-				"When I setup my Mac I did a ton of custom stuff for tmux, Ghostty, and Cursor. I never read any of the configs for any of them, I just ended up making little commands for OpenCode, then had an AI write them for me. They're not complex, but if you want mine for a reference:"
-			)}
-		</p>
+	.tool-list li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 6px;
+	}
 
-		<h3>{tr('Ghostty')}</h3>
-		<p>
-			<RichText
-				message={'<s0>~/.opencode/command/ghostty.md</s0>'}
-				elements={[{ tag: 'code', attributes: {} }]}
-			/>
-		</p>
-		<CodeSnippet content={ghosttyContent} label="macOS Ghostty config" />
+	.tool-note {
+		font-size: 0.875rem;
+		color: var(--muted-text);
+	}
 
-		<h3>{tr('Cursor')}</h3>
-		<p>
-			<RichText
-				message={'<s0>~/.opencode/command/cursor.md</s0>'}
-				elements={[{ tag: 'code', attributes: {} }]}
-			/>
-		</p>
-		<CodeSnippet content={cursorContent} label="macOS Cursor keybindings" />
+	.tile-foot {
+		margin: 0;
+		padding-top: 14px;
+		border-top: 1px solid var(--line);
+		font-family: var(--font-mono);
+		font-size: var(--label);
+		line-height: 1.55;
+		color: var(--muted-text);
+	}
 
-		<h3>{tr('tmux')}</h3>
-		<p>
-			<RichText
-				message={'<s0>~/.opencode/command/tmux.md</s0>'}
-				elements={[{ tag: 'code', attributes: {} }]}
-			/>
-		</p>
-		<CodeSnippet content={tmuxContent} label="macOS tmux config" />
+	.key-tile {
+		gap: 24px;
+	}
 
-		<p>
-			<RichText
-				message={'Just drop these in and then start OpenCode in the root directory and you can do <s0>/tmux</s0> to customize your tmux config without having to deal with figuring out yet another config setup.'}
-				elements={[{ tag: 'code', attributes: {} }]}
-			/>
-		</p>
-	</article>
-	<SocialLinks />
-</main>
+	.key-flow {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.mac-grid :global(.keycap),
+	.closing-tile :global(.keycap) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 2.2rem;
+		padding: 0 0.6rem;
+		border: 1px solid var(--line);
+		background: var(--cream);
+		color: var(--ink);
+		font-family: var(--font-mono);
+		font-size: var(--label);
+		line-height: 1;
+		white-space: nowrap;
+	}
+
+	.key-cluster {
+		display: inline-flex;
+		gap: 4px;
+	}
+
+	.key-arrow {
+		font-family: var(--font-mono);
+		font-size: 0.875rem;
+	}
+
+	.key-notes {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		font-size: 0.875rem;
+		line-height: 1.4;
+	}
+
+	.key-notes p {
+		margin: 0;
+	}
+
+	.key-foot {
+		margin: 0;
+		padding-top: 14px;
+		border-top: 1px solid var(--line);
+		font-size: 0.875rem;
+		line-height: 1.5;
+		color: var(--muted-text);
+	}
+
+	.mac-grid :global(.keycap--inline),
+	.closing-tile :global(.keycap--inline) {
+		display: inline-flex;
+		min-height: 1.7rem;
+		padding: 0 0.4rem;
+		vertical-align: baseline;
+		color: inherit;
+		background: transparent;
+	}
+
+	.quote-tile {
+		gap: 14px;
+	}
+
+	.pull-quote {
+		margin: 0;
+		font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+		font-weight: 500;
+		line-height: 1.3;
+		letter-spacing: -0.02em;
+		text-wrap: pretty;
+	}
+
+	.karabiner-tile,
+	.raycast-tile {
+		gap: 18px;
+	}
+
+	.body-copy {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.tile-link {
+		align-self: flex-start;
+		font-family: var(--font-mono);
+		font-size: var(--label);
+	}
+
+	.config-intro {
+		padding: clamp(18px, 2.2vw, 28px);
+		margin-bottom: 10px;
+	}
+
+	.config-rows {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.config-row {
+		align-items: stretch;
+	}
+
+	.config-meta {
+		min-height: 200px;
+	}
+
+	.config-meta-main {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.config-name {
+		margin: 0;
+		font-size: clamp(2rem, 3.4vw, 3rem);
+		font-weight: 600;
+		line-height: 0.9;
+		letter-spacing: -0.06em;
+	}
+
+	.config-path {
+		margin: 0;
+		font-family: var(--font-mono);
+		font-size: var(--label);
+		line-height: 1.5;
+		color: var(--muted-text);
+		overflow-wrap: anywhere;
+	}
+
+	.config-arrow {
+		align-self: flex-end;
+		font-family: var(--font-mono);
+		font-size: 1.5rem;
+		line-height: 1;
+	}
+
+	.config-code {
+		padding: 0;
+		gap: 0;
+	}
+
+	.closing-tile {
+		margin-top: 10px;
+	}
+
+	.closing-tile p {
+		max-width: 65ch;
+	}
+
+	@media (max-width: 1000px) {
+		.config-meta {
+			min-height: 0;
+		}
+	}
+
+	@media (max-width: 700px) {
+		.mac-grid {
+			margin-top: 8px;
+		}
+
+		.key-flow {
+			gap: 6px;
+		}
+
+		.mac-grid :global(.keycap),
+		.closing-tile :global(.keycap) {
+			min-height: 2rem;
+			padding: 0 0.45rem;
+			font-size: var(--label);
+		}
+
+		.config-intro {
+			margin-bottom: 8px;
+		}
+
+		.config-rows {
+			gap: 8px;
+		}
+
+		.config-code {
+			min-width: 0;
+		}
+	}
+</style>

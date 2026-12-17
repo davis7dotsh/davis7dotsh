@@ -27,6 +27,8 @@
 </p>
 <p>
 	Executor on Nexus's use and transfer of information received from Google APIs will adhere to the <a
+		target="_blank"
+		rel="noopener noreferrer"
 		href="https://developers.google.com/terms/api-services-user-data-policy"
 	>
 		Google API Services User Data Policy
@@ -50,7 +52,11 @@
 <h2>Retention, revocation, and deletion</h2>
 <p>
 	Credentials are retained while a connection is in use. The owner can remove a connection in
-	Executor and revoke its Google access at <a href="https://myaccount.google.com/connections">
+	Executor and revoke its Google access at <a
+		target="_blank"
+		rel="noopener noreferrer"
+		href="https://myaccount.google.com/connections"
+	>
 		Google Account connections
 	</a>. Revoking access prevents further authorized API access; it does not automatically erase
 	previously saved outputs, histories, or backups.

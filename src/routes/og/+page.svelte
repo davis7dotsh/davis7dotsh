@@ -18,7 +18,7 @@
 			<img src={logo} alt="Ben Davis logo" class="og-logo" />
 			<div class="og-text">
 				<h1 class="og-name">Ben Davis</h1>
-				<p class="og-tagline">Developer, YouTuber, and Theo's manager</p>
+				<p class="og-tagline">AI and tech YouTuber. Co-host of the NerdSnipe podcast.</p>
 			</div>
 		</div>
 
