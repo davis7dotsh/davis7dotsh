@@ -98,11 +98,6 @@
 	color: var(--on-blue);
 }
 
-.m-tile--blue ::selection {
-	background: var(--cream);
-	color: var(--ink);
-}
-
 .m-tile-link {
 	text-decoration: none;
 }
@@ -132,6 +127,13 @@
 	background: var(--blue);
 	color: var(--on-blue);
 }
+
+.m-tile--blue::selection,
+.m-tile--blue ::selection {
+	background: var(--cream);
+	color: var(--ink);
+}
+
 .m-grid {
 	display: grid;
 	grid-template-columns: repeat(12, minmax(0, 1fr));

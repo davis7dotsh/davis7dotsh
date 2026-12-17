@@ -99,7 +99,6 @@
 	"m_f66fc3846f3a": "Tám cổng 10 GbE cho mạng có dây.",
 	"m_863edfb2604a": "Các chấm màu trên bảng đấu nối 24 cổng tương ứng với các máy bên dưới.",
 	"m_dda176414fe2": "Bốn máy Spark chạy các mô hình cục bộ. Mỗi máy có một chip GB10 và 128 GB bộ nhớ hợp nhất.",
-	"m_5d52d8ea0498": "Bộ chuyển mạch năm cổng nằm phía trên các máy Spark, các cổng hướng ra sau. Mẫu này có hình thức tương ứng với thiết bị thực tế.",
 	"m_08731e5add96": "Chiếc PC mini này chạy bộ định tuyến mô hình của tôi và theo dõi mức sử dụng.",
 	"m_d061cca16be8": "Hai máy chủ Linux, mỗi máy có một chip Ryzen 7 8745H, 32 GB bộ nhớ và một ổ SSD 1 TB.",
 	"m_3b8678cda8c1": "Tám khay ổ đĩa để lưu các dự án video, ảnh, tài liệu và mô hình cục bộ.",
@@ -228,5 +227,7 @@
 	"m_a1c2637ad6b7": "Thử sao chép lại",
 	"m_9167970f8f1b": "Trong Rectangle, nhấn <s0>⌃⌥↩</s0> để phóng to tối đa và căn giữa cửa sổ.",
 	"m_097ff7001774": "Tôi không dùng Spaces hay chế độ toàn màn hình có sẵn. Tôi phóng to tối đa cửa sổ bằng Rectangle và chuyển giữa các ứng dụng bằng <s0>Cmd + Tab</s0> hoặc Raycast.",
-	"m_7a79b3d90227": "Trong OpenCode, chạy <s0>/tmux</s0> rồi mô tả thiết lập tmux bạn muốn thay đổi."
+	"m_7a79b3d90227": "Trong OpenCode, chạy <s0>/tmux</s0> rồi mô tả thiết lập tmux bạn muốn thay đổi.",
+	"m_8ee2b3760c18": "Đoạn cấu hình {name}",
+	"m_dc96e9690e38": "Bộ chuyển mạch năm cổng đặt phía trên các máy Spark, các cổng quay về phía sau. Bộ chuyển mạch trong liên kết trông giống cái tôi đang dùng, nhưng chưa xác nhận được mã model chính xác."
 }

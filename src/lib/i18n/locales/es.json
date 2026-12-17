@@ -99,7 +99,6 @@
 	"m_f66fc3846f3a": "Ocho puertos de 10 GbE para la red cableada.",
 	"m_863edfb2604a": "Los puntos de colores del panel de 24 puertos se corresponden con los equipos de abajo.",
 	"m_dda176414fe2": "Cuatro Sparks ejecutan modelos locales. Cada uno tiene un GB10 y 128 GB de memoria unificada.",
-	"m_5d52d8ea0498": "Conmutador de cinco puertos situado sobre los Sparks, con los puertos orientados hacia atrás. El modelo tiene el mismo aspecto que el original.",
 	"m_08731e5add96": "Este mini PC ejecuta mi enrutador de modelos y registra el uso.",
 	"m_d061cca16be8": "Dos servidores Linux, cada uno con un Ryzen 7 8745H, 32 GB de memoria y un SSD de 1 TB.",
 	"m_3b8678cda8c1": "Ocho bahías para unidades donde almacenar proyectos de vídeo, fotos, documentos y modelos locales.",
@@ -228,5 +227,7 @@
 	"m_a1c2637ad6b7": "Volver a intentar copiar",
 	"m_9167970f8f1b": "En Rectangle, <s0>⌃⌥↩</s0> maximiza y centra una ventana.",
 	"m_097ff7001774": "No uso Spaces ni el modo nativo de pantalla completa. Maximizo las ventanas con Rectangle y cambio de aplicación con <s0>Cmd + Tab</s0> o Raycast.",
-	"m_7a79b3d90227": "En OpenCode, ejecuta <s0>/tmux</s0> y describe el ajuste de tmux que quieres cambiar."
+	"m_7a79b3d90227": "En OpenCode, ejecuta <s0>/tmux</s0> y describe el ajuste de tmux que quieres cambiar.",
+	"m_8ee2b3760c18": "Fragmento de configuración de {name}",
+	"m_dc96e9690e38": "Switch de cinco puertos encima de los Sparks, con los puertos hacia atrás. El switch del enlace se parece al mío, pero no he confirmado el modelo exacto."
 }

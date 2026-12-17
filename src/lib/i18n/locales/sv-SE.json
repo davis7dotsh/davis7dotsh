@@ -99,7 +99,6 @@
 	"m_f66fc3846f3a": "Åtta 10 GbE-portar för det trådbundna nätverket.",
 	"m_863edfb2604a": "De färgade prickarna på panelen med 24 portar motsvarar maskinerna nedanför.",
 	"m_dda176414fe2": "Fyra Sparks kör lokala modeller. Var och en har en GB10 och 128 GB enhetligt minne.",
-	"m_5d52d8ea0498": "Switch med fem portar ovanför Sparks-enheterna, med portarna vända bakåt. Modellen matchar utseendemässigt.",
 	"m_08731e5add96": "Den här minidatorn kör min modellrouter och håller koll på användningen.",
 	"m_d061cca16be8": "Två Linux-servrar, var och en med en Ryzen 7 8745H, 32 GB minne och en SSD på 1 TB.",
 	"m_3b8678cda8c1": "Åtta diskplatser för videoprojekt, foton, dokument och lokala modeller.",
@@ -228,5 +227,7 @@
 	"m_a1c2637ad6b7": "Försök kopiera igen",
 	"m_9167970f8f1b": "I Rectangle maximerar och centrerar du ett fönster med <s0>⌃⌥↩</s0>.",
 	"m_097ff7001774": "Jag skippar Spaces och det inbyggda helskärmsläget. Jag maximerar fönster med Rectangle och växlar mellan appar med <s0>Cmd + Tab</s0> eller Raycast.",
-	"m_7a79b3d90227": "Kör <s0>/tmux</s0> i OpenCode och beskriv vilken tmux-inställning du vill ändra."
+	"m_7a79b3d90227": "Kör <s0>/tmux</s0> i OpenCode och beskriv vilken tmux-inställning du vill ändra.",
+	"m_8ee2b3760c18": "Konfigurationsutdrag för {name}",
+	"m_dc96e9690e38": "Switch med fem portar ovanför Sparks-enheterna, med portarna vända bakåt. Switchen jag länkar till ser ut som min, men den exakta modellen är inte bekräftad."
 }

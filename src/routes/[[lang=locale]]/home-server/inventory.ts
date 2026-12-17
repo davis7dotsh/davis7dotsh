@@ -105,7 +105,7 @@ export const products: Product[] = [
 	{
 		id: 'desktop-switch',
 		item: 'TP-Link TL-SX105',
-		note: 'Five-port switch above the Sparks, with its ports facing the back. The model is a visual match.',
+		note: 'Five-port switch above the Sparks, with its ports facing the back. The linked switch looks like mine, but the exact model is unconfirmed.',
 		price: 22999,
 		quantity: 1,
 		reference: true,

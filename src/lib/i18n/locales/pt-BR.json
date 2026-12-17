@@ -99,7 +99,6 @@
 	"m_f66fc3846f3a": "Oito portas de 10 GbE para a rede cabeada.",
 	"m_863edfb2604a": "Os pontos coloridos no painel de 24 portas correspondem às máquinas abaixo.",
 	"m_dda176414fe2": "Quatro Sparks rodam modelos locais. Cada um tem um GB10 e 128 GB de memória unificada.",
-	"m_5d52d8ea0498": "Switch de cinco portas acima dos Sparks, com as portas voltadas para trás. O modelo tem aparência semelhante.",
 	"m_08731e5add96": "Este mini PC roda meu roteador de modelos e monitora o uso.",
 	"m_d061cca16be8": "Dois servidores Linux, cada um com um Ryzen 7 8745H, 32 GB de memória e um SSD de 1 TB.",
 	"m_3b8678cda8c1": "Oito baias para unidades de armazenamento de projetos de vídeo, fotos, documentos e modelos locais.",
@@ -228,5 +227,7 @@
 	"m_a1c2637ad6b7": "Tentar copiar novamente",
 	"m_9167970f8f1b": "No Rectangle, <s0>⌃⌥↩</s0> maximiza e centraliza uma janela.",
 	"m_097ff7001774": "Não uso o Spaces nem o modo de tela cheia nativo. Maximizo as janelas com o Rectangle e alterno entre apps com <s0>Cmd + Tab</s0> ou o Raycast.",
-	"m_7a79b3d90227": "No OpenCode, execute <s0>/tmux</s0> e descreva a configuração do tmux que você quer alterar."
+	"m_7a79b3d90227": "No OpenCode, execute <s0>/tmux</s0> e descreva a configuração do tmux que você quer alterar.",
+	"m_8ee2b3760c18": "Trecho de configuração de {name}",
+	"m_dc96e9690e38": "Switch de cinco portas acima dos Sparks, com as portas voltadas para trás. O switch do link é parecido com o meu, mas o modelo exato não foi confirmado."
 }

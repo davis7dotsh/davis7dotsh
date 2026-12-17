@@ -200,7 +200,7 @@ Edit ~/.tmux.conf as requested. After each change, give me the command to reload
 
 			<section
 				class="m-tile m-tile--ink m-span-8 config-code"
-				aria-label={`${config.name} config snippet`}
+				aria-label={tr('{name} config snippet', { name: config.name })}
 			>
 				<CodeBlock content={config.content} label={config.name} />
 			</section>

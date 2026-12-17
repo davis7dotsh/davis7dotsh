@@ -99,7 +99,6 @@
 	"m_f66fc3846f3a": "Huit ports 10 GbE pour le réseau filaire.",
 	"m_863edfb2604a": "Les pastilles de couleur sur le panneau à 24 ports correspondent aux machines situées en dessous.",
 	"m_dda176414fe2": "Quatre Sparks font tourner des modèles en local. Chacun dispose d’un GB10 et de 128 Go de mémoire unifiée.",
-	"m_5d52d8ea0498": "Un commutateur à cinq ports placé au-dessus des Sparks, ports orientés vers l’arrière. Le modèle a été identifié d’après son apparence.",
 	"m_08731e5add96": "Ce mini PC fait tourner mon routeur de modèles et assure le suivi de l’utilisation.",
 	"m_d061cca16be8": "Deux serveurs Linux, chacun équipé d’un Ryzen 7 8745H, de 32 Go de mémoire et d’un SSD de 1 To.",
 	"m_3b8678cda8c1": "Huit baies pour disques destinées aux projets vidéo, aux photos, aux documents et aux modèles locaux.",
@@ -228,5 +227,7 @@
 	"m_a1c2637ad6b7": "Réessayer de copier",
 	"m_9167970f8f1b": "Dans Rectangle, <s0>⌃⌥↩</s0> agrandit et centre une fenêtre.",
 	"m_097ff7001774": "Je n’utilise ni Spaces ni le mode plein écran natif. J’agrandis les fenêtres avec Rectangle et je passe d’une application à l’autre avec <s0>Cmd + Tab</s0> ou Raycast.",
-	"m_7a79b3d90227": "Dans OpenCode, lancez <s0>/tmux</s0> et décrivez le paramètre tmux que vous souhaitez modifier."
+	"m_7a79b3d90227": "Dans OpenCode, lancez <s0>/tmux</s0> et décrivez le paramètre tmux que vous souhaitez modifier.",
+	"m_8ee2b3760c18": "Extrait de configuration de {name}",
+	"m_dc96e9690e38": "Switch à cinq ports au-dessus des Sparks, avec les ports tournés vers l’arrière. Le switch présenté dans le lien ressemble au mien, mais le modèle exact reste à confirmer."
 }

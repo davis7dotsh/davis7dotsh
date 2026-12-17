@@ -299,9 +299,6 @@
 	"m_dda176414fe2": {
 		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/routes/[[lang=locale]]/home-server/inventory.ts"
 	},
-	"m_5d52d8ea0498": {
-		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/routes/[[lang=locale]]/home-server/inventory.ts"
-	},
 	"m_08731e5add96": {
 		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/routes/[[lang=locale]]/home-server/inventory.ts"
 	},
@@ -688,5 +685,11 @@
 	},
 	"m_7a79b3d90227": {
 		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: routes/[[lang=locale]]/macos/+page.svelte"
+	},
+	"m_8ee2b3760c18": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: routes/[[lang=locale]]/macos/+page.svelte"
+	},
+	"m_dc96e9690e38": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/routes/[[lang=locale]]/home-server/inventory.ts"
 	}
 }

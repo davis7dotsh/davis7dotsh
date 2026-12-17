@@ -99,7 +99,6 @@
 	"m_f66fc3846f3a": "Acht 10-GbE-Ports für das kabelgebundene Netzwerk.",
 	"m_863edfb2604a": "Die farbigen Punkte auf dem 24-Port-Panel markieren die zugehörigen Rechner darunter.",
 	"m_dda176414fe2": "Auf vier Sparks laufen lokale Modelle. Jeder hat einen GB10 und 128 GB gemeinsamen Arbeitsspeicher.",
-	"m_5d52d8ea0498": "Switch mit fünf Ports oberhalb der Sparks. Die Anschlüsse zeigen nach hinten. Das Modell passt optisch dazu.",
 	"m_08731e5add96": "Auf diesem Mini-PC läuft mein Modell-Router. Außerdem erfasst er die Nutzung.",
 	"m_d061cca16be8": "Zwei Linux-Server mit jeweils einem Ryzen 7 8745H, 32 GB Arbeitsspeicher und einer SSD mit 1 TB.",
 	"m_3b8678cda8c1": "Acht Laufwerksschächte für Videoprojekte, Fotos, Dokumente und lokale Modelle.",
@@ -228,5 +227,7 @@
 	"m_a1c2637ad6b7": "Erneut kopieren",
 	"m_9167970f8f1b": "In Rectangle maximierst und zentrierst du mit <s0>⌃⌥↩</s0> ein Fenster.",
 	"m_097ff7001774": "Ich verzichte auf Spaces und den nativen Vollbildmodus. Ich maximiere Fenster mit Rectangle und wechsle mit <s0>Cmd + Tab</s0> oder Raycast zwischen Apps.",
-	"m_7a79b3d90227": "Führe in OpenCode <s0>/tmux</s0> aus und beschreibe die tmux-Einstellung, die du ändern möchtest."
+	"m_7a79b3d90227": "Führe in OpenCode <s0>/tmux</s0> aus und beschreibe die tmux-Einstellung, die du ändern möchtest.",
+	"m_8ee2b3760c18": "Konfigurationsausschnitt für {name}",
+	"m_dc96e9690e38": "Switch mit fünf Ports über den Sparks, dessen Anschlüsse nach hinten zeigen. Der verlinkte Switch sieht aus wie meiner, aber ob es genau dasselbe Modell ist, ist nicht bestätigt."
 }

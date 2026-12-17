@@ -99,7 +99,6 @@
 	"m_f66fc3846f3a": "Acht 10 GbE-poorten voor het bekabelde netwerk.",
 	"m_863edfb2604a": "De gekleurde stippen op het paneel met 24 poorten komen overeen met de machines eronder.",
 	"m_dda176414fe2": "Vier Sparks draaien lokale modellen. Elk apparaat heeft een GB10 en 128 GB gedeeld geheugen.",
-	"m_5d52d8ea0498": "Switch met vijf poorten boven de Sparks, met de poorten naar achteren gericht. Het model is op basis van het uiterlijk geïdentificeerd.",
 	"m_08731e5add96": "Deze mini-pc draait mijn modelrouter en houdt het gebruik bij.",
 	"m_d061cca16be8": "Twee Linux-servers, elk met een Ryzen 7 8745H, 32 GB geheugen en een SSD van 1 TB.",
 	"m_3b8678cda8c1": "Acht schijfsleuven voor videoprojecten, foto's, documenten en lokale modellen.",
@@ -228,5 +227,7 @@
 	"m_a1c2637ad6b7": "Opnieuw kopiëren",
 	"m_9167970f8f1b": "In Rectangle maximaliseer en centreer je een venster met <s0>⌃⌥↩</s0>.",
 	"m_097ff7001774": "Ik gebruik geen Spaces of de ingebouwde schermvullende modus. Ik maximaliseer vensters met Rectangle en wissel tussen apps met <s0>Cmd + Tab</s0> of Raycast.",
-	"m_7a79b3d90227": "Voer in OpenCode <s0>/tmux</s0> uit en beschrijf welke tmux-instelling je wilt wijzigen."
+	"m_7a79b3d90227": "Voer in OpenCode <s0>/tmux</s0> uit en beschrijf welke tmux-instelling je wilt wijzigen.",
+	"m_8ee2b3760c18": "Configuratiefragment voor {name}",
+	"m_dc96e9690e38": "Switch met vijf poorten boven de Sparks, met de poorten naar achteren gericht. De switch waarnaar ik link lijkt op die van mij, maar het is niet zeker of het exact hetzelfde model is."
 }

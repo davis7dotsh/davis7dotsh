@@ -99,7 +99,6 @@
 	"m_f66fc3846f3a": "Eight 10 GbE ports for the wired network.",
 	"m_863edfb2604a": "The colored dots on the 24-port panel match the machines below.",
 	"m_dda176414fe2": "Four Sparks run local models. Each has a GB10 and 128 GB of unified memory.",
-	"m_5d52d8ea0498": "Five-port switch above the Sparks, with its ports facing the back. The model is a visual match.",
 	"m_08731e5add96": "This mini PC runs my model router and tracks usage.",
 	"m_d061cca16be8": "Two Linux servers, each with a Ryzen 7 8745H, 32 GB of memory and a 1 TB SSD.",
 	"m_3b8678cda8c1": "Eight drive bays for video projects, photos, documents and local models.",
@@ -228,5 +227,7 @@
 	"m_a1c2637ad6b7": "Retry copy",
 	"m_9167970f8f1b": "In Rectangle, <s0>⌃⌥↩</s0> maximizes and centers a window.",
 	"m_097ff7001774": "I skip Spaces and native full screen. I maximize windows with Rectangle and switch apps with <s0>Cmd + Tab</s0> or Raycast.",
-	"m_7a79b3d90227": "In OpenCode, run <s0>/tmux</s0> and describe the tmux setting you want to change."
+	"m_7a79b3d90227": "In OpenCode, run <s0>/tmux</s0> and describe the tmux setting you want to change.",
+	"m_8ee2b3760c18": "{name} config snippet",
+	"m_dc96e9690e38": "Five-port switch above the Sparks, with its ports facing the back. The linked switch looks like mine, but the exact model is unconfirmed."
 }

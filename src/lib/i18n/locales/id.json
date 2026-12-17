@@ -99,7 +99,6 @@
 	"m_f66fc3846f3a": "Delapan port 10 GbE untuk jaringan kabel.",
 	"m_863edfb2604a": "Titik-titik berwarna pada panel dengan 24 port menandai perangkat yang sesuai di bawahnya.",
 	"m_dda176414fe2": "Empat unit Sparks menjalankan model lokal. Masing-masing dilengkapi GB10 dan memori terpadu 128 GB.",
-	"m_5d52d8ea0498": "Switch lima port di atas Sparks, dengan port menghadap ke belakang. Modelnya dipilih berdasarkan kemiripan tampilan.",
 	"m_08731e5add96": "PC mini ini menjalankan router model saya dan mencatat penggunaannya.",
 	"m_d061cca16be8": "Dua server Linux, masing-masing dengan Ryzen 7 8745H, memori 32 GB, dan SSD 1 TB.",
 	"m_3b8678cda8c1": "Delapan slot drive untuk menyimpan proyek video, foto, dokumen, dan model lokal.",
@@ -228,5 +227,7 @@
 	"m_a1c2637ad6b7": "Coba salin lagi",
 	"m_9167970f8f1b": "Di Rectangle, <s0>⌃⌥↩</s0> memaksimalkan ukuran jendela dan menempatkannya di tengah.",
 	"m_097ff7001774": "Saya tidak memakai Spaces maupun mode layar penuh bawaan. Saya memaksimalkan ukuran jendela dengan Rectangle dan berpindah antar-aplikasi dengan <s0>Cmd + Tab</s0> atau Raycast.",
-	"m_7a79b3d90227": "Di OpenCode, jalankan <s0>/tmux</s0> dan jelaskan pengaturan tmux yang ingin kamu ubah."
+	"m_7a79b3d90227": "Di OpenCode, jalankan <s0>/tmux</s0> dan jelaskan pengaturan tmux yang ingin kamu ubah.",
+	"m_8ee2b3760c18": "Cuplikan konfigurasi {name}",
+	"m_dc96e9690e38": "Switch dengan lima port di atas Sparks, dengan port menghadap ke belakang. Switch pada tautan mirip dengan yang saya punya, tapi model pastinya belum dikonfirmasi."
 }

@@ -60,6 +60,7 @@
 				feedback = 'Copy rule';
 			}, 2000);
 		} catch {
+			clearTimeout(copyTimer);
 			feedback = 'Retry copy';
 		}
 	}

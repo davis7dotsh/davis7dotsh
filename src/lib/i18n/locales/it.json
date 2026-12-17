@@ -99,7 +99,6 @@
 	"m_f66fc3846f3a": "Otto porte 10 GbE per la rete cablata.",
 	"m_863edfb2604a": "I puntini colorati sul pannello a 24 porte corrispondono alle macchine sottostanti.",
 	"m_dda176414fe2": "Quattro Spark eseguono modelli in locale. Ciascuno ha un GB10 e 128 GB di memoria unificata.",
-	"m_5d52d8ea0498": "Switch a cinque porte sopra gli Spark, con le porte rivolte verso il retro. Il modello ne riprende l'estetica.",
 	"m_08731e5add96": "Questo mini PC esegue il mio router per i modelli e ne monitora l'utilizzo.",
 	"m_d061cca16be8": "Due server Linux, ciascuno con un Ryzen 7 8745H, 32 GB di memoria e un SSD da 1 TB.",
 	"m_3b8678cda8c1": "Otto alloggiamenti per dischi destinati a progetti video, foto, documenti e modelli locali.",
@@ -228,5 +227,7 @@
 	"m_a1c2637ad6b7": "Riprova a copiare",
 	"m_9167970f8f1b": "In Rectangle, <s0>⌃⌥↩</s0> ingrandisce e centra una finestra.",
 	"m_097ff7001774": "Non uso Spaces né la modalità nativa a schermo intero. Ingrandisco le finestre con Rectangle e passo da un’app all’altra con <s0>Cmd + Tab</s0> o Raycast.",
-	"m_7a79b3d90227": "In OpenCode, esegui <s0>/tmux</s0> e descrivi l’impostazione di tmux che vuoi modificare."
+	"m_7a79b3d90227": "In OpenCode, esegui <s0>/tmux</s0> e descrivi l’impostazione di tmux che vuoi modificare.",
+	"m_8ee2b3760c18": "Snippet di configurazione di {name}",
+	"m_dc96e9690e38": "Switch a cinque porte sopra gli Sparks, con le porte rivolte verso il retro. Lo switch indicato nel link somiglia al mio, ma non ho conferma del modello esatto."
 }

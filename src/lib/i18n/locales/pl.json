@@ -99,7 +99,6 @@
 	"m_f66fc3846f3a": "Osiem portów 10 GbE do sieci przewodowej.",
 	"m_863edfb2604a": "Kolorowe kropki na 24-portowym panelu odpowiadają komputerom poniżej.",
 	"m_dda176414fe2": "Na czterech urządzeniach Spark działają lokalne modele. Każde ma układ GB10 i 128 GB pamięci zunifikowanej.",
-	"m_5d52d8ea0498": "Pięcioportowy przełącznik nad urządzeniami Spark, z portami skierowanymi do tyłu. Ten model pasuje do nich wizualnie.",
 	"m_08731e5add96": "Na tym minikomputerze działa mój router modeli i monitorowane jest ich wykorzystanie.",
 	"m_d061cca16be8": "Dwa serwery z Linuksem, każdy z procesorem Ryzen 7 8745H, 32 GB pamięci i dyskiem SSD o pojemności 1 TB.",
 	"m_3b8678cda8c1": "Osiem zatok na dyski z projektami wideo, zdjęciami, dokumentami i lokalnymi modelami.",
@@ -228,5 +227,7 @@
 	"m_a1c2637ad6b7": "Ponów kopiowanie",
 	"m_9167970f8f1b": "W Rectangle skrót <s0>⌃⌥↩</s0> maksymalizuje i wyśrodkowuje okno.",
 	"m_097ff7001774": "Nie korzystam ze Spaces ani z systemowego trybu pełnoekranowego. Maksymalizuję okna za pomocą Rectangle, a między aplikacjami przełączam się skrótem <s0>Cmd + Tab</s0> lub za pomocą Raycast.",
-	"m_7a79b3d90227": "W OpenCode uruchom polecenie <s0>/tmux</s0> i opisz ustawienie tmux, które chcesz zmienić."
+	"m_7a79b3d90227": "W OpenCode uruchom polecenie <s0>/tmux</s0> i opisz ustawienie tmux, które chcesz zmienić.",
+	"m_8ee2b3760c18": "Fragment konfiguracji {name}",
+	"m_dc96e9690e38": "Pięcioportowy przełącznik nad urządzeniami Spark, z portami skierowanymi do tyłu. Przełącznik z linku wygląda jak mój, ale nie mam pewności, czy to dokładnie ten sam model."
 }

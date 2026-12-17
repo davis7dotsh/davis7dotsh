@@ -17,6 +17,7 @@
 				feedback = 'Copy';
 			}, 2000);
 		} catch {
+			clearTimeout(timer);
 			feedback = 'Retry copy';
 		}
 	}
