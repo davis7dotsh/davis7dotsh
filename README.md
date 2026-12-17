@@ -84,3 +84,7 @@ pnpm build
 ```
 
 No deploy or push is part of these commands.
+
+## Social previews
+
+Edit page metadata and card captions in `src/lib/seo.ts` and artwork in `scripts/generate-og-images.mjs`. Run `pnpm generate:og` with Chrome installed (or set `CHROME_PATH` to a Chromium executable). Commit the PNGs in `static/og` and the legacy homepage copy at `static/og.png`. The generator produces 1200×630 Open Graph cards and 1200×600 large images for X. Both use the same artwork, with a smaller outer margin on X. Cards are in English and the surrounding titles, descriptions, and image alt text use the page locale.

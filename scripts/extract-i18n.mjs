@@ -66,7 +66,8 @@ function collectData(value, key, file) {
 collectData(resources, '', 'src/lib/mosaic/content.ts');
 collectData([products, secondary], '', 'src/routes/[[lang=locale]]/home-server/inventory.ts');
 for (const path of [...localizedPagePaths, '/og']) {
-	const { title, description } = getSeo(path);
+	const { title, description, caption } = getSeo(path);
+	add(caption, 'src/lib/seo.ts');
 	add(title, 'src/lib/seo.ts');
 	add(description, 'src/lib/seo.ts');
 }

@@ -17,14 +17,6 @@
 	];
 </script>
 
-<svelte:head>
-	<title>{tr('Ben Davis · davis7.sh')}</title>
-	<meta
-		name="description"
-		content={tr('AI and tech YouTuber. Co-host of the NerdSnipe podcast.')}
-	/>
-</svelte:head>
-
 <div class="page">
 	<div class="shell">
 		<main id="main">

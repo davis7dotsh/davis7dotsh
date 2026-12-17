@@ -1,7 +1,4 @@
 {
-	"m_aaec20983214": {
-		"context": "Ben Davis's personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate whole sentences naturally. Source: SEO"
-	},
 	"m_2a428eee422c": {
 		"context": "Ben Davis's personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate whole sentences naturally. Source: src/routes/sponsors/+page.svelte"
 	},
@@ -10,9 +7,6 @@
 	},
 	"m_710ea29c1b5a": {
 		"context": "Ben Davis's personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate whole sentences naturally. Source: src/routes/+page.svelte"
-	},
-	"m_f5463704f5bd": {
-		"context": "Ben Davis's personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate whole sentences naturally. Source: SEO"
 	},
 	"m_aceb696a04c1": {
 		"context": "Ben Davis's personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate whole sentences naturally. Source: src/routes/sv/+page.svelte"
@@ -32,13 +26,7 @@
 	"m_ea61bc15688d": {
 		"context": "Ben Davis's personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate whole sentences naturally. Source: shared interface"
 	},
-	"m_48f3ab719409": {
-		"context": "Ben Davis's personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate whole sentences naturally. Source: SEO"
-	},
 	"m_9691445007ff": {
-		"context": "Ben Davis's personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate whole sentences naturally. Source: src/routes/sv/+page.svelte"
-	},
-	"m_e580b3ac9572": {
 		"context": "Ben Davis's personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate whole sentences naturally. Source: src/routes/sv/+page.svelte"
 	},
 	"m_2bc944d6ef68": {
@@ -122,30 +110,6 @@
 	"m_45c11c4bc8d4": {
 		"context": "Ben Davis's personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate whole sentences naturally. Source: shared interface"
 	},
-	"m_a9c54a2ae19b": {
-		"context": "Ben Davis's personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate whole sentences naturally. Source: SEO"
-	},
-	"m_e5bd9be83829": {
-		"context": "Ben Davis's personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate whole sentences naturally. Source: SEO"
-	},
-	"m_d43e75afc240": {
-		"context": "Ben Davis's personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate whole sentences naturally. Source: SEO"
-	},
-	"m_5aa15e21565b": {
-		"context": "Ben Davis's personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate whole sentences naturally. Source: SEO"
-	},
-	"m_a93bcb5e10a9": {
-		"context": "Ben Davis's personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate whole sentences naturally. Source: SEO"
-	},
-	"m_bd187682fcee": {
-		"context": "Ben Davis's personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate whole sentences naturally. Source: SEO"
-	},
-	"m_5ba5b5113301": {
-		"context": "Ben Davis's personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate whole sentences naturally. Source: SEO"
-	},
-	"m_d6bc7082c1fb": {
-		"context": "Ben Davis's personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate whole sentences naturally. Source: SEO"
-	},
 	"m_93c7de15ccc9": {
 		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: lib/components/ColorField.svelte"
 	},
@@ -158,17 +122,8 @@
 	"m_75efaf4335ff": {
 		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: routes/[[lang=locale]]/sv/+page.svelte"
 	},
-	"m_74752963b340": {
-		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: routes/+layout.svelte"
-	},
 	"m_e782980ff74e": {
 		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: routes/[[lang=locale]]/sv/+page.svelte"
-	},
-	"m_716df860f39d": {
-		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: routes/[[lang=locale]]/home-server/+page.svelte"
-	},
-	"m_0abba194c807": {
-		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: routes/[[lang=locale]]/home-server/+page.svelte"
 	},
 	"m_a042a094769a": {
 		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: routes/[[lang=locale]]/home-server/+page.svelte"
@@ -367,9 +322,6 @@
 	},
 	"m_3a78695388b3": {
 		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: lib/mosaic/SiteHeader.svelte"
-	},
-	"m_0f52b03d40e6": {
-		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: routes/[[lang=locale]]/+page.svelte"
 	},
 	"m_3f6198f74352": {
 		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: routes/[[lang=locale]]/+page.svelte"
@@ -691,5 +643,62 @@
 	},
 	"m_dc96e9690e38": {
 		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/routes/[[lang=locale]]/home-server/inventory.ts"
+	},
+	"m_5b6cde6f5244": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/lib/seo.ts"
+	},
+	"m_29d5ac65f48d": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/lib/seo.ts"
+	},
+	"m_535b6b5d9aca": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/lib/seo.ts"
+	},
+	"m_7a99437dd608": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/lib/seo.ts"
+	},
+	"m_82759f722096": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/lib/seo.ts"
+	},
+	"m_54bb625dc3ae": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/lib/seo.ts"
+	},
+	"m_90d0334c4064": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/lib/seo.ts"
+	},
+	"m_08e41f8ae47a": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/lib/seo.ts"
+	},
+	"m_91108a4998b6": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/lib/seo.ts"
+	},
+	"m_04531b98f7c6": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/lib/seo.ts"
+	},
+	"m_29d72913655c": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/lib/seo.ts"
+	},
+	"m_9a43007e5750": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/lib/seo.ts"
+	},
+	"m_ee819f05487e": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/lib/seo.ts"
+	},
+	"m_75d6168fe834": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/lib/seo.ts"
+	},
+	"m_452b024da772": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/lib/seo.ts"
+	},
+	"m_0cb2dd204281": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/lib/seo.ts"
+	},
+	"m_b7839e722109": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/lib/seo.ts"
+	},
+	"m_0dd61640e297": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/lib/seo.ts"
+	},
+	"m_8d55c11a69ad": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/lib/seo.ts"
 	}
 }

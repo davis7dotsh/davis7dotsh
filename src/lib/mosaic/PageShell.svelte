@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { tr } from '#lib/i18n/index.ts';
 	import SiteHeader from './SiteHeader.svelte';
 	import SiteFooter from './SiteFooter.svelte';
 
@@ -9,11 +8,6 @@
 	let { resource, index, children }: { resource: Resource; index: number; children: Snippet } =
 		$props();
 </script>
-
-<svelte:head>
-	<title>{tr(resource.title)} · Ben Davis</title>
-	<meta name="description" content={tr(resource.description)} />
-</svelte:head>
 
 <div class="site">
 	<div class="shell">

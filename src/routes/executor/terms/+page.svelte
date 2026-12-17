@@ -2,15 +2,6 @@
 	import { resolve } from '$app/paths';
 </script>
 
-<svelte:head>
-	<title>Executor terms of use</title>
-	<meta
-		name="description"
-		content="Terms for personal use of Ben Davis's Executor on Nexus instance."
-	/>
-	<link rel="canonical" href="https://www.davis7.sh/executor/terms" />
-</svelte:head>
-
 <h1>Terms of use</h1>
 <p>
 	Effective September 7, 2026. Executor on Nexus is operated by Ben Davis for personal use. These

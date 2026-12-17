@@ -1,12 +1,3 @@
-<svelte:head>
-	<title>Executor privacy policy</title>
-	<meta
-		name="description"
-		content="How Executor on Nexus accesses, uses, stores, and shares Google account data."
-	/>
-	<link rel="canonical" href="https://www.davis7.sh/executor/privacy" />
-</svelte:head>
-
 <h1>Privacy policy</h1>
 <p>
 	Effective September 7, 2026. This policy covers Executor on Nexus, a private integration gateway

@@ -186,11 +186,6 @@
 	}
 </script>
 
-<svelte:head>
-	<title>{tr('SvelteKit Setup')}</title>
-	<meta name="description" content={tr('An easy way to setup your SvelteKit project.')} />
-</svelte:head>
-
 <div class="mx-auto w-full max-w-4xl space-y-8 px-3">
 	<div class="content-sheet space-y-4">
 		<a href={localizePath('/')} class="back-link mb-4">{tr('← Back')}</a>
