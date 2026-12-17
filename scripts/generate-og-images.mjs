@@ -1,480 +1,146 @@
 import { execFile } from 'node:child_process';
-import { mkdir, stat, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
-import { deflateSync, inflateSync } from 'node:zlib';
+import { createCanvas, loadImage } from '@napi-rs/canvas';
+import { getSeo } from '../src/lib/seo.ts';
 
-const execFileAsync = promisify(execFile);
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const outDir = path.join(root, 'static', 'og');
-const tempDir = path.join(root, '.tmp', 'og-render');
-const chromePath =
+const root = fileURLToPath(new URL('../', import.meta.url));
+const out = path.join(root, 'static/og');
+const temp = path.join(root, '.tmp/og-render');
+const asset = (name) => pathToFileURL(path.join(root, name)).href;
+const chrome =
 	process.env.CHROME_PATH ??
 	(process.platform === 'darwin'
 		? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 		: process.platform === 'win32'
 			? 'chrome.exe'
 			: 'google-chrome');
-
-const specs = [
-	{
-		slug: 'home',
-		source: 'home-bg.png',
-		title: 'Ben Davis',
-		kicker: 'davis7.sh',
-		description: "Developer, YouTuber, and Theo's manager. Based in SF",
-		receipt: ['Developer', 'YouTuber', "Theo's Manager", 'SF'],
-		artifact: 'Directory'
-	},
-	{
-		slug: 'sponsors',
-		source: 'sponsors-bg.png',
-		title: 'Sponsors',
-		kicker: 'davis7.sh/sponsors',
-		description: 'The companies backing my work and videos.',
-		receipt: ['Agentuity', 'Daytona', 'Railway', 'Greptile', 'Upstash', 'WorkOS'],
-		artifact: 'Ledger'
-	},
-	{
-		slug: 'ai-may-5-2026',
-		source: 'ai-bg.png',
-		title: 'State of AI Rankings',
-		kicker: 'May 5, 2026',
-		description: "Models, harnesses, and subscriptions I'm using.",
-		receipt: ['Models', 'Harnesses', 'Subscriptions', 'Snapshot'],
-		artifact: 'Ranking'
-	},
-	{
-		slug: 'ai-march-25-2026',
-		source: 'ai-bg.png',
-		title: 'State of AI Rankings',
-		kicker: 'March 25, 2026',
-		description: "Models, harnesses, and subscriptions I'm using.",
-		receipt: ['Models', 'Harnesses', 'Subscriptions', 'Snapshot'],
-		artifact: 'Ranking'
-	},
-	{
-		slug: 'macos',
-		source: 'macos-bg.png',
-		title: 'macOS Power User Setup',
-		kicker: 'davis7.sh/macos',
-		description: 'Karabiner, Raycast, Rectangle, and small config commands.',
-		receipt: ['Hyper + Space', 'Raycast', 'Rectangle', 'Ghostty', 'tmux'],
-		artifact: 'Setup'
-	},
-	{
-		slug: 'home-server',
-		source: 'home-bg.png',
-		title: 'My Home Server',
-		kicker: 'davis7.sh/home-server',
-		description: '',
-		productImage: 'rack-poster.webp'
-	},
-	{
-		slug: 'karabiner',
-		source: 'karabiner-bg.png',
-		title: 'Karabiner Config',
-		kicker: 'davis7.sh/karabiner',
-		description: 'Hyper key config and keybinding visualizer.',
-		receipt: ['Caps Lock -> Hyper', 'Hyper + HJKL', 'Cmd Shortcuts', 'JSON'],
-		artifact: 'Keymap'
-	},
-	{
-		slug: 'font',
-		source: 'font-bg.png',
-		title: 'Berkeley Mono',
-		kicker: 'davis7.sh/font',
-		description: 'The font, theme, and icon setup I use.',
-		receipt: ['Cursor', 'Terminal', 'GitHub Dark Default', 'VSCode Icons'],
-		artifact: 'Type'
-	},
-	{
-		slug: 'sveltekit',
-		source: 'sveltekit-bg.png',
-		title: 'SvelteKit Setup',
-		kicker: 'davis7.sh/sv',
-		description: 'A small prompt generator for project setup.',
-		receipt: ['Adapter', 'Rules', 'Packages', 'Theme', 'Copy Prompts'],
-		artifact: 'Checklist'
-	}
+const run = promisify(execFile);
+const logo = `<img class="logo" src="${asset('src/lib/svg/my-logo.svg')}">`;
+const icon = (drawing) =>
+	`<svg viewBox="0 0 240 240" fill="none" stroke="white" stroke-width="9">${drawing}</svg>`;
+const command = icon(
+	`<path d="M81 81H52a29 29 0 1 1 29-29v136a29 29 0 1 1-29-29h136a29 29 0 1 1-29 29V52a29 29 0 1 1 29 29H81Z"/>`
+);
+const bracket = icon('<path d="m79 55-60 65 60 65m82-130 60 65-60 65M140 26l-40 188"/>');
+const cards = [
+	['/', 'Ben Davis', 148, logo],
+	[
+		'/sponsors',
+		'Sponsors',
+		146,
+		icon(
+			'<path d="M22 22h86v86H22zM132 132h86v86h-86z"/><circle cx="175" cy="65" r="43"/><circle cx="65" cy="175" r="43"/>'
+		)
+	],
+	['/macos', 'macOS<br>Setup', 137, command],
+	[
+		'/home-server',
+		'Home<br>Server',
+		137,
+		`<img class="rack" src="${asset('static/home-server/rack-poster.webp')}">`
+	],
+	[
+		'/karabiner',
+		'Karabiner<br>Config',
+		119,
+		'<div class="keys"><b>⌃</b><b>⌥</b><b>⇧</b><b>⌘</b></div>'
+	],
+	['/font', 'Berkeley<br>Mono', 130, '<div class="type">Aa</div>'],
+	['/sv', 'SvelteKit<br>Setup', 130, bracket],
+	[
+		'/executor',
+		'Executor<br>on Nexus',
+		126,
+		icon('<path d="M27 27h65v65H27zM148 148h65v65h-65zM92 60h88v88M148 180H60V92"/>')
+	],
+	[
+		'/executor/privacy',
+		'Privacy<br>policy',
+		128,
+		icon(
+			'<rect x="46" y="98" width="148" height="116"/><path d="M76 98V65a44 44 0 1 1 88 0v33m-44 41v34"/>'
+		)
+	],
+	[
+		'/executor/terms',
+		'Terms<br>of use',
+		128,
+		icon('<path d="M46 19h99l49 49v153H46zM145 19v49h49M78 103h84m-84 36h84m-84 36h52"/>')
+	]
 ];
 
-function fileUrl(...parts) {
-	return pathToFileURL(path.join(...parts)).toString();
+function html(route, heading, size, art, caption) {
+	return `<!doctype html><meta charset="utf-8"><style>
+ @font-face {font-family:Geist;src:url("${asset('static/Geist[wght].woff2')}");font-weight:100 900}
+ @font-face {font-family:Mono;src:url("${asset('static/GeistMono[wght].woff2')}");font-weight:100 900}
+ * {box-sizing:border-box}
+ body {margin:0;width:1200px;height:630px;background:#101011;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:395px 155px;padding:34px 24px;gap:12px;font:500 34px/1.18 Geist;letter-spacing:-.035em;color:#101011}
+ header,footer {background:#f1f1ee;display:flex;justify-content:space-between}
+ header {grid-column:span 8;padding:37px 42px 39px;flex-direction:column}
+ nav,footer {font:500 25px/1 Mono;letter-spacing:-.045em;display:flex;align-items:center;justify-content:space-between}
+ nav span {display:flex;align-items:center;gap:15px}
+ nav span:before {content:"";display:block;width:16px;height:16px;background:#2859b1}
+ h1 {margin:0 0 0 -6px;font:600 ${size}px/.89 Geist;letter-spacing:-.06em}
+ h1:after {content:".";margin-left:.015em;color:#2859b1}
+ aside {grid-column:span 4;background:#2859b1;display:grid;place-items:center;color:white}
+ aside .logo {width:244px}
+ aside svg {width:246px}
+ .rack {height:355px}
+ .type {font:500 205px/1 Mono;letter-spacing:-.11em;margin-right:19px}
+ .keys {display:grid;grid-template-columns:repeat(2,123px);gap:9px}
+ b {display:grid;place-items:center;height:123px;border:3px solid white;font:500 70px/1 system-ui}
+ article {grid-column:span 9;background:#1a1a1c;color:#f1f1ee;display:flex;align-items:center;padding:0 42px;text-wrap:balance}
+ footer {grid-column:span 3;padding:0 35px}
+ footer img {width:67px;filter:brightness(0)}
+ footer svg {width:48px}
+ </style><body>
+ <header><nav><span>davis7.sh</span>${route === '/' ? 'San Francisco, CA' : 'Ben Davis'}</nav><h1>${heading}</h1></header>
+ <aside>${art}</aside>
+ <article>${caption.replace('Co-host', 'Co‑host').replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</article>
+ <footer>${route === '/' ? '@davis7' : logo}<svg viewBox="0 0 48 48" fill="none" stroke="#2859b1" stroke-width="4"><path d="M6 42 41 7M9 7h32v32"/></svg></footer>
+ </body>`;
 }
 
-function escapeHtml(value) {
-	return String(value)
-		.replace(/&/g, '&amp;')
-		.replace(/</g, '&lt;')
-		.replace(/>/g, '&gt;')
-		.replace(/"/g, '&quot;')
-		.replace(/'/g, '&#39;');
-}
-
-function crc32(buffer) {
-	let crc = 0xffffffff;
-	for (const byte of buffer) {
-		crc ^= byte;
-		for (let bit = 0; bit < 8; bit += 1) crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1));
-	}
-
-	return (crc ^ 0xffffffff) >>> 0;
-}
-
-function pngChunk(type, data) {
-	const typeBuffer = Buffer.from(type);
-	const chunk = Buffer.alloc(12 + data.length);
-	chunk.writeUInt32BE(data.length, 0);
-	typeBuffer.copy(chunk, 4);
-	data.copy(chunk, 8);
-	chunk.writeUInt32BE(crc32(Buffer.concat([typeBuffer, data])), 8 + data.length);
-	return chunk;
-}
-
-function unfilterScanlines(raw, width, height, bytesPerPixel) {
-	const stride = width * bytesPerPixel;
-	const pixels = Buffer.alloc(stride * height);
-	let rawOffset = 0;
-
-	for (let y = 0; y < height; y += 1) {
-		const filter = raw[rawOffset];
-		rawOffset += 1;
-		const rowOffset = y * stride;
-		const previousRowOffset = rowOffset - stride;
-
-		for (let x = 0; x < stride; x += 1) {
-			const value = raw[rawOffset + x];
-			const left = x >= bytesPerPixel ? pixels[rowOffset + x - bytesPerPixel] : 0;
-			const up = y > 0 ? pixels[previousRowOffset + x] : 0;
-			const upLeft =
-				y > 0 && x >= bytesPerPixel ? pixels[previousRowOffset + x - bytesPerPixel] : 0;
-
-			let predictor = 0;
-			if (filter === 1) predictor = left;
-			else if (filter === 2) predictor = up;
-			else if (filter === 3) predictor = Math.floor((left + up) / 2);
-			else if (filter === 4) {
-				const p = left + up - upLeft;
-				const pa = Math.abs(p - left);
-				const pb = Math.abs(p - up);
-				const pc = Math.abs(p - upLeft);
-				predictor = pa <= pb && pa <= pc ? left : pb <= pc ? up : upLeft;
-			}
-
-			pixels[rowOffset + x] = (value + predictor) & 0xff;
-		}
-
-		rawOffset += stride;
-	}
-
-	return pixels;
-}
-
-async function cropPngTop(inputPath, outputPath, cropWidth, cropHeight) {
-	const input = await import('node:fs/promises').then((fs) => fs.readFile(inputPath));
-	const signature = input.subarray(0, 8);
-	const idatParts = [];
-	let offset = 8;
-	let width = 0;
-	let height = 0;
-	let bitDepth = 0;
-	let colorType = 0;
-
-	while (offset < input.length) {
-		const length = input.readUInt32BE(offset);
-		const type = input.subarray(offset + 4, offset + 8).toString('ascii');
-		const data = input.subarray(offset + 8, offset + 8 + length);
-		offset += 12 + length;
-
-		if (type === 'IHDR') {
-			width = data.readUInt32BE(0);
-			height = data.readUInt32BE(4);
-			bitDepth = data[8];
-			colorType = data[9];
-		} else if (type === 'IDAT') {
-			idatParts.push(data);
-		} else if (type === 'IEND') break;
-	}
-
-	if (bitDepth !== 8 || ![2, 6].includes(colorType)) {
-		throw new Error(`Unsupported PNG format: bitDepth=${bitDepth}, colorType=${colorType}`);
-	}
-	if (cropWidth > width || cropHeight > height) {
-		throw new Error(`Cannot crop ${cropWidth}x${cropHeight} from ${width}x${height}`);
-	}
-
-	const bytesPerPixel = colorType === 6 ? 4 : 3;
-	const stride = width * bytesPerPixel;
-	const pixels = unfilterScanlines(
-		inflateSync(Buffer.concat(idatParts)),
-		width,
-		height,
-		bytesPerPixel
+await mkdir(path.join(out, 'x'), { recursive: true });
+await mkdir(temp, { recursive: true });
+for (const [route, heading, size, art] of cards) {
+	const { image, caption } = getSeo(route);
+	const filename = path.basename(image);
+	const source = path.join(temp, filename + '.html');
+	const screenshot = path.join(temp, filename);
+	await writeFile(source, html(route, heading, size, art, caption));
+	await rm(screenshot, { force: true });
+	await run(
+		chrome,
+		[
+			'--headless=new',
+			'--disable-background-networking',
+			'--disable-gpu',
+			'--hide-scrollbars',
+			'--force-device-scale-factor=1',
+			'--run-all-compositor-stages-before-draw',
+			'--virtual-time-budget=1000',
+			'--window-size=1200,750',
+			`--user-data-dir=${path.join(temp, 'browser')}`,
+			`--screenshot=${screenshot}`,
+			pathToFileURL(source).href
+		],
+		{ timeout: 15000 }
 	);
-	const croppedStride = cropWidth * bytesPerPixel;
-	const cropped = Buffer.alloc((croppedStride + 1) * cropHeight);
-
-	for (let y = 0; y < cropHeight; y += 1) {
-		const outOffset = y * (croppedStride + 1);
-		cropped[outOffset] = 0;
-		pixels.copy(cropped, outOffset + 1, y * stride, y * stride + croppedStride);
+	const shot = await loadImage(screenshot);
+	if (shot.width !== 1200 || shot.height < 630) throw new Error('Unexpected screenshot dimensions');
+	// Keep the artwork intact and trim only the outer gutter for X's 2:1 large card.
+	for (const height of [630, 600]) {
+		const canvas = createCanvas(1200, height);
+		canvas
+			.getContext('2d')
+			.drawImage(shot, 0, (630 - height) / 2, 1200, height, 0, 0, 1200, height);
+		const data = await canvas.encode('png');
+		await writeFile(path.join(out, height === 600 ? 'x' : '', filename), data);
+		console.log(filename, height, Math.round(data.length / 1024) + ' KiB');
 	}
-
-	const ihdr = Buffer.alloc(13);
-	ihdr.writeUInt32BE(cropWidth, 0);
-	ihdr.writeUInt32BE(cropHeight, 4);
-	ihdr[8] = bitDepth;
-	ihdr[9] = colorType;
-	ihdr[10] = 0;
-	ihdr[11] = 0;
-	ihdr[12] = 0;
-
-	await writeFile(
-		outputPath,
-		Buffer.concat([
-			signature,
-			pngChunk('IHDR', ihdr),
-			pngChunk('IDAT', deflateSync(cropped)),
-			pngChunk('IEND', Buffer.alloc(0))
-		])
-	);
 }
-
-function pageHtml(spec) {
-	const source = fileUrl(root, 'scripts', 'og-source', spec.source);
-	const geist = fileUrl(root, 'static', 'Geist[wght].ttf');
-	const mono = fileUrl(root, 'static', 'GeistMono[wght].ttf');
-
-	return `<!doctype html>
-<html>
-	<head>
-		<meta charset="utf-8" />
-		<style>
-			@font-face {
-				font-family: Geist;
-				src: url("${geist}") format("truetype");
-				font-weight: 100 900;
-			}
-
-			@font-face {
-				font-family: GeistMono;
-				src: url("${mono}") format("truetype");
-				font-weight: 100 900;
-			}
-
-			* {
-				box-sizing: border-box;
-			}
-
-			html,
-			body {
-				width: 1200px;
-				height: 630px;
-				margin: 0;
-				overflow: hidden;
-				background: #0b0d10;
-				color: #f5f6f7;
-				font-family: Geist, system-ui, sans-serif;
-			}
-
-			.card {
-				position: relative;
-				width: 1200px;
-				height: 630px;
-				overflow: hidden;
-				background:
-					linear-gradient(90deg, rgba(11, 13, 16, 0.98), rgba(11, 13, 16, 0.76) 48%, rgba(11, 13, 16, 0.5)),
-					url("${source}") center / cover no-repeat;
-			}
-
-			.card::before {
-				content: "";
-				position: absolute;
-				inset: 0;
-				background-image:
-					linear-gradient(rgba(245, 246, 247, 0.035) 1px, transparent 1px),
-					linear-gradient(90deg, rgba(245, 246, 247, 0.035) 1px, transparent 1px);
-				background-size: 24px 24px;
-				mask-image: linear-gradient(135deg, transparent 0%, rgba(0, 0, 0, 0.2) 48%, black 100%);
-			}
-
-			.frame {
-				position: absolute;
-				inset: 48px;
-				border: 1px solid rgba(229, 231, 235, 0.13);
-			}
-
-			.content {
-				position: relative;
-				z-index: 2;
-				display: grid;
-				grid-template-columns: 1fr 280px;
-				gap: 72px;
-				height: 100%;
-				padding: 72px 80px;
-			}
-
-			.main {
-				align-self: end;
-				padding-bottom: 10px;
-			}
-
-			.kicker,
-			.domain,
-			.artifact,
-			.receipt {
-				font-family: GeistMono, ui-monospace, monospace;
-			}
-
-			.kicker {
-				margin: 0 0 28px;
-				color: #a4acb8;
-				font-size: 18px;
-				line-height: 1;
-			}
-
-			h1 {
-				max-width: 760px;
-				margin: 0;
-				color: #f5f6f7;
-				font-size: 68px;
-				font-weight: 720;
-				line-height: 0.98;
-				letter-spacing: -0.02em;
-			}
-
-			.description {
-				max-width: 690px;
-				margin: 28px 0 0;
-				color: #d0d5dd;
-				font-size: 25px;
-				line-height: 1.36;
-				letter-spacing: 0;
-			}
-
-			.side {
-				align-self: stretch;
-				display: flex;
-				flex-direction: column;
-				gap: 184px;
-				border-left: 1px solid rgba(229, 231, 235, 0.12);
-				padding-left: 28px;
-			}
-
-			.artifact {
-				width: max-content;
-				margin: 0;
-				border: 1px solid rgba(229, 231, 235, 0.16);
-				background: rgba(29, 33, 39, 0.72);
-				padding: 10px 12px;
-				color: #d0d5dd;
-				font-size: 15px;
-			}
-
-			.receipt {
-				display: grid;
-				gap: 12px;
-				color: #a4acb8;
-				font-size: 15px;
-				line-height: 1.3;
-			}
-
-			.receipt span {
-				display: block;
-				border-bottom: 1px solid rgba(229, 231, 235, 0.12);
-				padding-bottom: 12px;
-			}
-
-			.receipt span:last-child {
-				border-bottom: 0;
-				padding-bottom: 0;
-			}
-
-			.domain {
-				position: absolute;
-				top: 72px;
-				left: 80px;
-				color: #a4acb8;
-				font-size: 15px;
-			}
-
-			.wire {
-				position: absolute;
-				right: 80px;
-				bottom: 72px;
-				width: 176px;
-				height: 1px;
-				background: #2663eb;
-				opacity: 0.75;
-			}
-		</style>
-	</head>
-	<body>
-		<div class="card">
-			<div class="frame"></div>
-			<div class="content">
-				<div class="main">
-					<p class="kicker">${escapeHtml(spec.kicker)}</p>
-					<h1>${escapeHtml(spec.title)}</h1>
-					<p class="description">${escapeHtml(spec.description)}</p>
-				</div>
-				${
-					spec.productImage
-						? `<img style="position:absolute;right:86px;top:38px;height:554px" src="${fileUrl(root, 'static', 'home-server', spec.productImage)}" alt="" />`
-						: `<aside class="side">
-					<p class="artifact">${escapeHtml(spec.artifact)}</p>
-					<div class="receipt">
-						${spec.receipt.map((line) => `<span>${escapeHtml(line)}</span>`).join('')}
-					</div>
-				</aside>`
-				}
-			</div>
-			<div class="wire"></div>
-		</div>
-	</body>
-</html>`;
-}
-
-await mkdir(outDir, { recursive: true });
-await mkdir(tempDir, { recursive: true });
-
-for (const spec of specs) {
-	const htmlPath = path.join(tempDir, `${spec.slug}.html`);
-	const outPath = path.join(outDir, `${spec.slug}.png`);
-	const screenshotPath = path.join(tempDir, `${spec.slug}.png`);
-
-	await writeFile(htmlPath, pageHtml(spec));
-	try {
-		await execFileAsync(
-			chromePath,
-			[
-				'--headless=new',
-				'--disable-background-networking',
-				'--disable-gpu',
-				'--hide-scrollbars',
-				'--force-device-scale-factor=1',
-				'--run-all-compositor-stages-before-draw',
-				'--virtual-time-budget=1000',
-				'--window-size=1200,717',
-				`--user-data-dir=${path.join(tempDir, `chrome-${spec.slug}`)}`,
-				`--screenshot=${screenshotPath}`,
-				pathToFileURL(htmlPath).toString()
-			],
-			{ timeout: 8000 }
-		);
-	} catch (error) {
-		try {
-			await stat(screenshotPath);
-		} catch {
-			throw error;
-		}
-		if (error.killed)
-			console.warn(`chrome timeout after writing ${path.relative(root, screenshotPath)}`);
-		else throw error;
-	}
-	await cropPngTop(screenshotPath, outPath, 1200, 630);
-
-	console.log(`wrote ${path.relative(root, outPath)}`);
-}
+await copyFile(path.join(out, 'home.png'), path.join(root, 'static/og.png'));

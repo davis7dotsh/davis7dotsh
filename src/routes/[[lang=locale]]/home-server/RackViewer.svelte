@@ -1,9 +1,10 @@
 <script lang="ts">
-	import { fromPromise } from 'neverthrow';
 	import { tr } from '#lib/i18n/index.ts';
-	import Dropdown from '#lib/components/Dropdown.svelte';
-	import { products } from './inventory';
-	import Price from './Price.svelte';
+	import { fromPromise } from 'neverthrow';
+
+	import RackMenu from './RackMenu.svelte';
+	import { products, priceLabel } from './inventory';
+
 	import type { Selection, Viewer } from './viewer';
 
 	let { laptop, changeLayout }: { laptop: boolean; changeLayout: (value: boolean) => void } =
@@ -152,20 +153,21 @@
 >
 	<div class="switches">
 		<div class="shelf">
-			<Dropdown
+			<RackMenu
 				label={tr('Top shelf')}
 				value={laptop ? 'laptop' : 'eero'}
 				options={[
-					{ value: 'eero', text: tr('eero and hub') },
-					{ value: 'laptop', text: 'MacBook Pro' }
+					{ value: 'eero', text: tr('eero + hub') },
+					{ value: 'laptop', text: tr('Laptop shelf') }
 				]}
 				onselect={(value) => swap(value === 'laptop')}
 			/>
 		</div>
 		{#if !failed}
 			<div class="modes">
-				<button aria-pressed={!photo} onclick={() => (photo = false)}>3D</button>
+				<button type="button" aria-pressed={!photo} onclick={() => (photo = false)}>3D</button>
 				<button
+					type="button"
 					aria-pressed={photo}
 					onclick={() => {
 						viewer?.clear();
@@ -188,8 +190,6 @@
 			<a
 				class="photo"
 				href={laptop ? '/home-server/rack-laptop.webp' : '/home-server/rack-photo.webp'}
-				target="_blank"
-				rel="noopener noreferrer"
 			>
 				<img
 					src={laptop ? '/home-server/rack-laptop.webp' : '/home-server/rack-photo.webp'}
@@ -230,16 +230,27 @@
 				aria-live="polite"
 			>
 				{#if selected.pinned}
-					<button class="close" aria-label={tr('Close details')} onclick={() => viewer?.dismiss()}>
+					<button
+						type="button"
+						class="close"
+						aria-label={tr('Close details')}
+						onclick={() => viewer?.dismiss()}
+					>
 						{@render icon('close')}
 					</button>
 				{/if}
 				<strong>{product.item}</strong>
-				<Price {product} />
+				<span class="price">
+					{product.price === null ? tr('Price unknown') : priceLabel(product)}{product.reference
+						? ' · ' + tr('Reference price')
+						: ''}
+				</span>
 				{#if product.note}<p>{tr(product.note)}</p>{/if}
 				{#if selected.pinned}
-					<a class="brand-link" href={product.href} target="_blank" rel="noopener noreferrer">
-						{product.id === 'hub' ? tr('See similar hubs') : tr('View product')} ↗
+					<a class="m-link" href={product.href} target="_blank" rel="noopener noreferrer">
+						{product.id === 'hub' ? tr('See similar hubs') : tr('View product')}
+						<span aria-hidden="true">↗</span>
+						<span class="sr-only">{tr('(opens in a new tab)')}</span>
 					</a>
 				{:else}
 					<span class="shortcut">{tr('⌘ or Ctrl + click to open')}</span>
@@ -252,7 +263,9 @@
 		<span class="hint">
 			{#if failed}{tr('3D unavailable. Showing the rack photo.')}
 			{:else if !photo && viewer}
-				<span class="mouse">{tr('Drag to rotate · Scroll to zoom · Click a part to inspect')}</span>
+				<span class="mouse">
+					{tr('Drag to rotate · Scroll to zoom')}<br />{tr('Click a part to inspect')}
+				</span>
 				<span class="touch">
 					{expanded
 						? tr('Drag to rotate · Pinch to zoom · Tap a part')
@@ -263,7 +276,7 @@
 		<div class="buttons">
 			{#if !showingPhoto}
 				<div class="views">
-					<Dropdown
+					<RackMenu
 						label={tr('Views')}
 						ariaLabel={tr('Camera views')}
 						above
@@ -284,6 +297,7 @@
 					/>
 				</div>
 				<button
+					type="button"
 					disabled={!viewer}
 					aria-label={tr('Zoom out')}
 					title={tr('Zoom out')}
@@ -292,6 +306,7 @@
 					{@render icon('minus')}
 				</button>
 				<button
+					type="button"
 					disabled={!viewer}
 					aria-label={tr('Zoom in')}
 					title={tr('Zoom in')}
@@ -300,6 +315,7 @@
 					{@render icon('plus')}
 				</button>
 				<button
+					type="button"
 					disabled={!viewer}
 					aria-label={tr('Reset view')}
 					title={tr('Reset view')}
@@ -310,6 +326,7 @@
 			{/if}
 			{#if canExpand}
 				<button
+					type="button"
 					aria-label={expanded ? tr('Exit fullscreen') : tr('Fullscreen')}
 					title={expanded ? tr('Exit fullscreen') : tr('Fullscreen')}
 					onclick={fullscreen}
@@ -324,29 +341,22 @@
 <style>
 	.stage {
 		position: relative;
-		height: clamp(34rem, 76svh, 56rem);
 		isolation: isolate;
-		border: 1px solid var(--color-border);
-		background: radial-gradient(
-			ellipse at 50% 44%,
-			#454b54 0%,
-			#282d35 47%,
-			var(--color-bg-soft) 94%
-		);
-		color: var(--color-text);
-		--control: color-mix(in srgb, var(--color-bg) 86%, var(--color-surface));
+		margin-top: 10px;
+		height: clamp(30rem, 67svh, 52rem);
+		background: radial-gradient(ellipse at 50% 45%, #424245, var(--ink-2) 74%);
+		border: 1px solid var(--line-cream);
+		color: var(--cream);
+		--control: var(--ink);
 	}
-	:global(html[data-theme='light']) .stage {
-		background: radial-gradient(
-			ellipse at 50% 42%,
-			#fff 0%,
-			var(--color-bg-soft) 60%,
-			var(--color-surface-hover) 100%
-		);
+	.price {
+		font: var(--label)/1.5 var(--font-mono);
+		color: var(--muted-cream);
 	}
 	.stage:fullscreen {
 		width: 100%;
 		height: 100%;
+		margin: 0;
 		border: 0;
 	}
 	.viewport,
@@ -374,7 +384,7 @@
 	}
 	.photo {
 		display: block;
-		background: var(--color-bg-soft);
+		background: var(--ink-2);
 	}
 	.switches,
 	.tools {
@@ -401,7 +411,7 @@
 		pointer-events: auto;
 	}
 	.views {
-		border-inline-end: 1px solid var(--color-border);
+		border-inline-end: 1px solid var(--line-cream);
 	}
 	.buttons,
 	.modes {
@@ -412,11 +422,13 @@
 	.modes,
 	.buttons:not(:empty) {
 		background: var(--control);
-		border: 1px solid var(--color-border-strong);
+		border: 1px solid var(--line-cream);
 	}
 	button {
-		color: var(--color-text-muted);
-		font-size: 0.875rem;
+		background: transparent;
+		border: 0;
+		color: var(--cream);
+		font: var(--label) var(--font-mono);
 		cursor: pointer;
 		display: grid;
 		place-items: center;
@@ -424,32 +436,31 @@
 		min-height: 44px;
 	}
 	.modes button {
-		padding-inline: 0.9rem;
+		padding-inline: 0.75rem;
 	}
 	button[aria-pressed='true'] {
-		background: var(--color-surface-hover);
-		color: var(--color-text);
+		background: var(--blue);
+		color: var(--cream);
 		font-weight: 600;
-		box-shadow: inset 0 -2px var(--color-text);
+		box-shadow: inset 0 -2px var(--cream);
 	}
-	button:hover:not(:disabled) {
-		background: var(--color-surface-elevated);
-		color: var(--color-text);
+	button:hover:not(:disabled, [aria-pressed='true']) {
+		background: var(--ink-2);
+		color: var(--cream);
 	}
 	button:disabled {
 		opacity: 0.45;
 		cursor: default;
 	}
 	:is(button, canvas, .photo):focus-visible {
-		outline: 2px solid var(--color-focus);
-		outline-offset: 2px;
+		outline: 2px solid var(--cream);
+		outline-offset: -3px;
 	}
 	.hint {
-		font-size: 0.875rem;
-		color: var(--color-text-muted);
-		max-width: 42%;
+		font: var(--label)/1.5 var(--font-mono);
+		max-width: 34ch;
 	}
-	@media (min-width: 48.001rem) {
+	@media (min-width: 62.501rem) {
 		.hint:not(:empty) {
 			background: color-mix(in srgb, var(--control) 90%, transparent);
 			padding: 0.45rem 0.65rem;
@@ -466,12 +477,12 @@
 		top: clamp(0.75rem, calc(var(--y) - 3rem), 100% - 15rem);
 		padding: 1rem;
 		background: var(--control);
-		border: 1px solid var(--color-border-strong);
+		border: 1px solid var(--line-cream);
 		font-size: 0.875rem;
 		line-height: 1.5;
 	}
 	/* Keep horizontal and vertical sweeps clear of the preview. */
-	@media (min-width: 48.001rem) {
+	@media (min-width: 62.501rem) {
 		.inspector:not(.pinned) {
 			top: calc(var(--y) + 1.15rem);
 		}
@@ -501,10 +512,10 @@
 	}
 	p {
 		margin: 0.65rem 0;
-		color: var(--color-text-muted);
+		color: var(--cream);
 	}
 	.shortcut {
-		color: var(--color-text-subtle);
+		color: var(--muted-cream);
 	}
 	@media (pointer: coarse) {
 		/* OrbitControls sets touch-action inline. Keep vertical page scroll outside fullscreen. */
@@ -518,12 +529,13 @@
 			display: inline;
 		}
 	}
-	@media (max-width: 48rem) {
+	@media (max-width: 62.5rem) {
 		.shelf {
 			max-width: 54%;
 		}
 		.stage {
-			height: clamp(32rem, 75svh, 47rem);
+			margin-top: 8px;
+			height: clamp(32rem, 72svh, 47rem);
 			display: grid;
 			grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
 			gap: 0.25rem;
@@ -553,7 +565,7 @@
 		.hint {
 			max-width: none;
 			text-align: center;
-			font-size: 0.8125rem;
+			font-size: var(--label);
 		}
 		.inspector,
 		.inspector.left {

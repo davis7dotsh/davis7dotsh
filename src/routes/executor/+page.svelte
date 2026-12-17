@@ -2,15 +2,6 @@
 	import { resolve } from '$app/paths';
 </script>
 
-<svelte:head>
-	<title>Executor on Nexus</title>
-	<meta
-		name="description"
-		content="Ben Davis's private integration gateway for his connected accounts and personal workflows."
-	/>
-	<link rel="canonical" href="https://www.davis7.sh/executor" />
-</svelte:head>
-
 <h1>Executor on Nexus</h1>
 <p>
 	Executor on Nexus is Ben Davis's private, self-hosted integration gateway. It connects his

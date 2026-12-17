@@ -132,6 +132,12 @@ components:
 
 # Design System: davis7.sh
 
+## Mosaic
+
+The homepage, sponsors, macOS, home server, Karabiner, and font pages use the Mosaic system in `src/mosaic.css`. Pair Geist with Geist Mono. Use square tiles with 10px gaps, ink (`#101011`), charcoal (`#1a1a1c`), cream (`#f1f1ee`), and a single blue (`#2859b1`). Use white text on blue. Keep the same palette across system themes.
+
+The Workbench rules below, including the Wire Rule, apply to the remaining utility pages.
+
 ## 1. Overview
 
 **Creative North Star: "The Quiet Workbench"**

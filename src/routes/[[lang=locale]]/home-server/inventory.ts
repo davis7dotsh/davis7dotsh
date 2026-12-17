@@ -105,7 +105,7 @@ export const products: Product[] = [
 	{
 		id: 'desktop-switch',
 		item: 'TP-Link TL-SX105',
-		note: 'Five-port switch above the Sparks, with its ports facing the back. The model is a visual match.',
+		note: 'Five-port switch above the Sparks, with its ports facing the back. The linked switch looks like mine, but the exact model is unconfirmed.',
 		price: 22999,
 		quantity: 1,
 		reference: true,
@@ -235,7 +235,7 @@ export const products: Product[] = [
 
 export const secondary = {
 	id: 'parents',
-	title: 'Secondary Rack',
+	title: 'Secondary rack',
 	image: '/home-server/parents-rack-setup.jpeg',
 	alt: 'Parents rack with a white mini rack, NAS, Firewalla Orange, eero routers, and surge protector',
 	note: "The smaller rack at my parents' house runs on 2.5 GbE.",
@@ -264,7 +264,7 @@ export const secondary = {
 		},
 		{
 			id: 'secondary-2',
-			item: 'NETGEAR MS308 2.5G Switch',
+			item: 'Netgear MS308 2.5 GbE switch',
 			price: 12999,
 			quantity: 1,
 			image: '/home-server/netgear-ms308.jpg',
@@ -296,7 +296,7 @@ export const secondary = {
 		},
 		{
 			id: 'secondary-6',
-			item: 'CABNEER Cat8 Cables (5 Pack)',
+			item: 'Cabneer Cat8 cables, 5-pack',
 			price: 3012,
 			quantity: 1,
 			image: '/home-server/cabneer-cat8-cables.webp',
@@ -327,3 +327,9 @@ export function subtotal(items: Product[]) {
 
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 export const dollars = (cents: number) => usd.format(cents / 100);
+
+export function priceLabel(product: Product) {
+	if (product.price === null) return 'Price unknown';
+	const base = dollars(product.price);
+	return product.quantity > 1 ? `${base} × ${product.quantity}` : base;
+}

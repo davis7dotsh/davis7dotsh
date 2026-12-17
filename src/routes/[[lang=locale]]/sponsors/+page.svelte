@@ -1,208 +1,196 @@
 <script lang="ts">
 	import { tr } from '#lib/i18n/index.ts';
-	import SocialLinks from '#lib/components/SocialLinks.svelte';
-	import PageHeader from '#lib/components/PageHeader.svelte';
-	import agentuityLogo from '#lib/svg/sponsors/agentuity.svg';
-	import convexLogo from '#lib/svg/sponsors/convex.svg';
-	import daytonaLogo from '#lib/svg/sponsors/daytona.svg';
-	import depotLogo from '#lib/svg/sponsors/depot.svg';
-	import firecrawlLogo from '#lib/svg/sponsors/firecrawl.svg';
-	import greptileLogo from '#lib/svg/sponsors/greptile.svg';
-	import railwayLogo from '#lib/svg/sponsors/railway.svg';
-	import upstashLogo from '#lib/svg/sponsors/upstash.svg';
-	import workosLogo from '#lib/svg/sponsors/workos.svg';
 
 	const sponsors = [
 		{
-			accent: '#8b5cf6',
-			name: 'Agentuity',
-			href: 'https://davis7.link/agentuity',
-			description:
-				"Full stack infra for AI agents. Seriously, everything you need for building agents. It's great.",
-			logo: agentuityLogo,
-			logoAlt: 'Agentuity logo',
-			logoClass: 'max-h-10 max-w-[10rem]'
-		},
-		{
-			accent: '#22c55e',
-			name: 'Greptile',
-			href: 'https://davis7.link/greptile',
-			description: 'My AI code reviewer of choice. Cannot imagine not having it on my repos.',
-			logo: greptileLogo,
-			logoAlt: 'Greptile logo',
-			logoClass: 'max-h-9 max-w-[10rem]'
-		},
-		{
-			accent: '#fa5d19',
 			name: 'Firecrawl',
-			href: 'https://davis7.link/firecrawl',
-			description:
-				'Two tools: web search and web scrape (get the content of a page in markdown). I cannot live without them.',
-			logo: firecrawlLogo,
-			logoAlt: 'Firecrawl logo',
-			logoClass: 'max-h-9 max-w-[10rem]'
+			slug: 'firecrawl',
+			description: 'Web search and structured data for AI agents.',
+			light: false
 		},
 		{
-			accent: '#a855f7',
+			name: 'Upsy',
+			slug: 'upsy',
+			description: 'Connect your AI assistant to the apps you use every day.',
+			light: false
+		},
+		{
+			name: 'Greptile',
+			slug: 'greptile',
+			description: 'AI code reviews that use the context of your codebase.',
+			light: true
+		},
+		{
+			name: 'Infisical',
+			slug: 'infisical',
+			description: 'Secrets management for apps and infrastructure.',
+			light: true
+		},
+		{
 			name: 'Railway',
-			href: 'https://davis7.link/railway',
-			description:
-				'The best place to host your apps. Crazy performance, modern tech, and really cheap.',
-			logo: railwayLogo,
-			logoAlt: 'Railway logo',
-			logoClass: 'max-h-10 max-w-[9.5rem]'
+			slug: 'railway',
+			description: 'Deploy apps, databases, and services in one place.',
+			light: true
 		},
 		{
-			accent: '#46a759',
-			name: 'Depot',
-			href: 'https://davis7.link/depot',
-			description:
-				'Depot CI takes github actions for slow and unusable, to something I actually want to use.',
-			logo: depotLogo,
-			logoAlt: 'Depot logo',
-			logoClass: 'max-h-9 max-w-[10rem]'
+			name: 'Grok Bot',
+			slug: 'bot',
+			description: 'Delegate everyday tasks to Grok.',
+			light: true
 		},
 		{
-			accent: '#38bdf8',
-			name: 'Daytona',
-			href: 'https://davis7.link/daytona',
-			description: 'My favorite sandbox platform. Really fast, great DX, and open source.',
-			logo: daytonaLogo,
-			logoAlt: 'Daytona logo',
-			logoClass: 'max-h-8 max-w-[10.75rem]'
+			name: 'Blacksmith',
+			slug: 'blacksmith',
+			description: 'Faster runners for GitHub Actions.',
+			light: true
 		},
 		{
-			accent: '#ee342f',
-			name: 'Convex',
-			href: 'https://davis7.link/convex',
-			description:
-				'My favorite backend for apps. Effortless client/server sync, infra as code, and agents are great at using it.',
-			logo: convexLogo,
-			logoAlt: 'Convex logo',
-			logoClass: 'max-h-10 max-w-[10rem]'
+			name: 'Encore',
+			slug: 'encore',
+			description: 'A backend framework with built-in infrastructure.',
+			light: false
 		},
 		{
-			accent: '#00e9a3',
 			name: 'Upstash',
-			href: 'https://davis7.link/upstash',
-			description:
-				'Upstash Redis is the only way I host Redis and Upstash Box has the best DX of any sandbox.',
-			logo: upstashLogo,
-			logoAlt: 'Upstash logo',
-			logoClass: 'max-h-8 max-w-[12rem]'
+			slug: 'upstash',
+			description: 'Serverless Redis, queues, and workflows.',
+			light: false
 		},
 		{
-			accent: '#6366f1',
 			name: 'WorkOS',
-			href: 'https://davis7.link/workos',
-			description:
-				'The auth platform for everything from insane enterprise setups all the way down to side projects.',
-			logo: workosLogo,
-			logoAlt: 'WorkOS logo',
-			logoClass: 'max-h-8 max-w-[9rem]'
+			slug: 'workos',
+			description: 'Authentication, single sign-on, and directory sync.',
+			light: false
+		},
+		{
+			name: 'Depot',
+			slug: 'depot',
+			description: 'Faster container builds and GitHub Actions runners.',
+			light: false
+		},
+		{
+			name: 'Convex',
+			slug: 'convex',
+			description: 'A reactive database and backend for TypeScript apps.',
+			light: false
+		},
+		{
+			name: 'Daytona',
+			slug: 'daytona',
+			description: 'Isolated sandboxes for running AI-generated code.',
+			light: false
 		}
-	] as const;
+	];
+	const tones = ['cream', 'ink', 'blue', 'ink', 'blue', 'cream', 'blue', 'cream', 'ink'];
 </script>
 
-<svelte:head>
-	<title>{tr('Sponsors - Ben Davis')}</title>
-	<meta
-		name="description"
-		content={tr('The companies that I wanted to work with to make my videos possible.')}
-	/>
-</svelte:head>
+<div class="sponsor-grid">
+	{#each sponsors as sponsor, i (sponsor.slug)}
+		<a
+			href={`https://davis7.link/${sponsor.slug}`}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="m-tile m-tile-link m-tile--{tones[i % tones.length]} sponsor-tile"
+		>
+			<span class={['logo-plate', { light: sponsor.light }]}>
+				<img src={`/sponsors/${sponsor.slug}.svg`} alt="" loading="lazy" decoding="async" />
+			</span>
 
-<main class="px-3">
-	<div class="pb-16">
-		<PageHeader title={tr('Sponsors')}>
-			{tr('The companies I wanted to work with to make my videos possible.')}
-		</PageHeader>
+			<span class="sponsor-main">
+				<span class="sponsor-name">{sponsor.name}</span>
+				<span class="sponsor-desc">{tr(sponsor.description)}</span>
+			</span>
 
-		<div class="grid auto-rows-fr gap-4 sm:grid-cols-2">
-			{#each sponsors as sponsor}
-				<a
-					href={sponsor.href}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="resource-card sponsor-card min-h-75 w-full"
-					style:--sponsor-accent={sponsor.accent}
-				>
-					<div class="flex h-full flex-col">
-						<div class="logo-frame mb-5 h-24 w-full shrink-0 overflow-hidden px-5">
-							<img
-								src={sponsor.logo}
-								alt={tr(sponsor.logoAlt)}
-								class={`block h-auto w-auto shrink-0 object-contain ${sponsor.logoClass}`}
-							/>
-						</div>
+			<span class="sponsor-cta">
+				{tr('Visit sponsor')} <span aria-hidden="true">↗</span>
+				<span class="sr-only"> {tr('(opens in a new tab)')}</span>
+			</span>
+		</a>
+	{/each}
+</div>
 
-						<h2 class="resource-title text-lg leading-tight font-semibold tracking-tight">
-							{sponsor.name}
-						</h2>
-						<p class="resource-subtitle mt-2 flex-1 text-sm leading-6 sm:text-base">
-							{tr(sponsor.description)}
-						</p>
-						<span class="sponsor-cta mt-4 text-sm font-medium">{tr('Visit sponsor →')}</span>
-					</div>
-				</a>
-			{/each}
-		</div>
-	</div>
-
-	<SocialLinks />
-</main>
-
-<style lang="postcss">
-	/*
-	 * Per-sponsor brand accents. This is a deliberate, owner-approved exception to
-	 * the Wire Rule in DESIGN.md: sponsors get a faint brand-colored tint + border so
-	 * each card reads as its company. The card still layers on .resource-card, so it
-	 * keeps the shared focus ring, the 1px lift, --shadow-surface, and reduced-motion.
-	 */
-	.sponsor-card {
-		--sponsor-accent: var(--color-text-subtle);
-
-		background:
-			linear-gradient(
-				135deg,
-				color-mix(in srgb, var(--sponsor-accent) 14%, transparent),
-				transparent 42%
-			),
-			linear-gradient(
-				315deg,
-				color-mix(in srgb, var(--sponsor-accent) 7%, transparent),
-				transparent 48%
-			),
-			color-mix(in srgb, var(--sponsor-accent) 10%, var(--color-bg));
-		border-color: color-mix(in srgb, var(--sponsor-accent) 32%, transparent);
-		transition:
-			background 160ms ease,
-			border-color 160ms ease,
-			transform 160ms ease;
+<style>
+	.sponsor-grid {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		margin-top: 10px;
 	}
 
-	.sponsor-card:hover {
-		background:
-			linear-gradient(
-				135deg,
-				color-mix(in srgb, var(--sponsor-accent) 20%, transparent),
-				transparent 44%
-			),
-			linear-gradient(
-				315deg,
-				color-mix(in srgb, var(--sponsor-accent) 11%, transparent),
-				transparent 50%
-			),
-			color-mix(in srgb, var(--sponsor-accent) 14%, var(--color-bg));
-		border-color: color-mix(in srgb, var(--sponsor-accent) 52%, transparent);
+	.sponsor-tile {
+		flex: 0 0 calc((100% - 20px) / 3);
+		min-height: 290px;
+		gap: 22px;
+	}
+
+	.logo-plate {
+		display: grid;
+		place-items: center;
+		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+		width: 100%;
+		height: 96px;
+		padding: 16px 18px;
+		background: var(--ink);
+		border: 1px solid var(--line);
+	}
+
+	.logo-plate.light {
+		background: white;
+	}
+	.logo-plate img {
+		width: min(100%, 210px);
+		height: min(100%, 44px);
+		object-fit: contain;
+	}
+
+	.sponsor-main {
+		display: flex;
+		flex-direction: column;
+		gap: 9px;
+	}
+
+	.sponsor-name {
+		font-size: clamp(1.4rem, 2vw, 1.9rem);
+		font-weight: 600;
+		line-height: 1;
+		letter-spacing: -0.04em;
+	}
+
+	.sponsor-desc {
+		font-size: 0.875rem;
+		line-height: 1.45;
+		color: var(--muted-text);
 	}
 
 	.sponsor-cta {
-		color: var(--color-text-subtle);
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		font-family: var(--font-mono);
+		font-size: var(--label);
+		color: var(--muted-text);
 		transition: color 160ms ease;
 	}
 
-	:global(.resource-card:hover) .sponsor-cta {
-		color: var(--color-link-hover);
+	.sponsor-tile:hover .sponsor-cta,
+	.sponsor-tile:focus-visible .sponsor-cta {
+		color: inherit;
+	}
+
+	@media (max-width: 1000px) {
+		.sponsor-tile {
+			flex-basis: calc((100% - 10px) / 2);
+			min-height: 250px;
+		}
+	}
+	@media (max-width: 700px) {
+		.sponsor-grid {
+			gap: 8px;
+			margin-top: 8px;
+		}
+		.sponsor-tile {
+			flex-basis: 100%;
+			min-height: 0;
+		}
 	}
 </style>
