@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { tr, localizePath } from '#lib/i18n/index.ts';
-	import { trackCopy } from '#lib/analytics.ts';
-	import { onDestroy } from 'svelte';
+	import { createCopyFeedback } from '#lib/mosaic/clipboard.svelte.ts';
 
 	import { karabinerConfigText, karabinerRuleFilename } from './karabiner';
 
@@ -35,8 +34,7 @@
 	] as const;
 
 	let dialogEl: HTMLDialogElement;
-	let feedback = $state('Copy rule');
-	let copyTimer: ReturnType<typeof setTimeout> | undefined;
+	const clipboard = createCopyFeedback('Copy rule');
 
 	function openDialog() {
 		dialogEl.showModal();
@@ -49,23 +47,6 @@
 	function handleBackdropClick(event: MouseEvent) {
 		if (event.target === dialogEl) closeDialog();
 	}
-
-	async function copyConfig() {
-		try {
-			await navigator.clipboard.writeText(karabinerConfigText);
-			trackCopy('Karabiner config');
-			feedback = 'Copied';
-			clearTimeout(copyTimer);
-			copyTimer = setTimeout(() => {
-				feedback = 'Copy rule';
-			}, 2000);
-		} catch {
-			clearTimeout(copyTimer);
-			feedback = 'Retry copy';
-		}
-	}
-
-	onDestroy(() => clearTimeout(copyTimer));
 </script>
 
 <div class="m-grid karabiner-grid">
@@ -185,8 +166,13 @@
 		</div>
 
 		<div class="dialog-actions">
-			<button type="button" class="copy-config" onclick={copyConfig} aria-live="polite">
-				{tr(feedback)}
+			<button
+				type="button"
+				class="copy-config"
+				onclick={() => clipboard.copy(karabinerConfigText, 'Karabiner config')}
+				aria-live="polite"
+			>
+				{tr(clipboard.feedback)}
 			</button>
 			<a
 				class="m-link dialog-download"

@@ -1,35 +1,21 @@
 <script lang="ts">
 	import { tr } from '#lib/i18n/index.ts';
-	import { trackCopy } from '#lib/analytics.ts';
-	import { onDestroy } from 'svelte';
+	import { createCopyFeedback } from '#lib/mosaic/clipboard.svelte.ts';
 	let { content, label = 'Config snippet' }: { content: string; label?: string } = $props();
 
-	let feedback = $state('Copy');
-	let timer: ReturnType<typeof setTimeout> | undefined;
-
-	async function copy() {
-		try {
-			await navigator.clipboard.writeText(content);
-			trackCopy(label);
-			feedback = 'Copied';
-			clearTimeout(timer);
-			timer = setTimeout(() => {
-				feedback = 'Copy';
-			}, 2000);
-		} catch {
-			clearTimeout(timer);
-			feedback = 'Retry copy';
-		}
-	}
-
-	onDestroy(() => clearTimeout(timer));
+	const clipboard = createCopyFeedback('Copy');
 </script>
 
 <div class="code-block">
 	<div class="code-head">
 		<span class="code-label">{label}</span>
-		<button type="button" class="copy" onclick={copy} aria-live="polite">
-			{tr(feedback)}
+		<button
+			type="button"
+			class="copy"
+			onclick={() => clipboard.copy(content, label)}
+			aria-live="polite"
+		>
+			{tr(clipboard.feedback)}
 		</button>
 	</div>
 	<pre><code>{content}</code></pre>
