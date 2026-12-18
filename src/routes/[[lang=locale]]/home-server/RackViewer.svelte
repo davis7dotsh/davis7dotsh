@@ -239,7 +239,7 @@
 						{@render icon('close')}
 					</button>
 				{/if}
-				<strong>{product.item}</strong>
+				<strong>{tr(product.item)}</strong>
 				<span class="price">
 					{product.price === null ? tr('Price unknown') : priceLabel(product)}{product.reference
 						? ' · ' + tr('Reference price')

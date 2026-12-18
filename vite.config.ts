@@ -20,6 +20,8 @@ export default defineConfig({
 	plugins: [
 		svelteDevtools(),
 		sveltekit({
+			// Root-relative asset URLs: relative paths break the favicon and font preloads on nested routes.
+			paths: { relative: false },
 			preprocess: vitePreprocess(),
 			compilerOptions: { experimental: { async: true } },
 			adapter: adapter({

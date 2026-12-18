@@ -700,5 +700,23 @@
 	},
 	"m_8d55c11a69ad": {
 		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: src/lib/seo.ts"
+	},
+	"m_e3ebaa16dd9d": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: routes/+error.svelte"
+	},
+	"m_54a0e8c17ebb": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: routes/+error.svelte"
+	},
+	"m_a469ab4ca4e5": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: routes/+error.svelte"
+	},
+	"m_ab827e3fe17d": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: routes/+error.svelte"
+	},
+	"m_dc587ae97d86": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: routes/+error.svelte"
+	},
+	"m_29cc3339fce9": {
+		"context": "Ben Davis’s personal website. Casual, concise first-person voice for developers. Preserve brand/product names, commands, keyboard shortcuts, and numbered XML-like formatting placeholders exactly. Translate complete sentences naturally. Source: routes/+error.svelte"
 	}
 }

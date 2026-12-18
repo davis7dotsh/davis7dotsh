@@ -19,7 +19,7 @@ export const handle: Handle = ({ event, resolve }) => {
 			}
 		});
 	}
-	const locale = routeLocale(event.params.lang);
+	const locale = routeLocale(event.params.lang ?? event.url.pathname.split('/')[1]);
 	return resolve(event, {
 		transformPageChunk: ({ html }) => html.replace('%site.locale%', locale)
 	});

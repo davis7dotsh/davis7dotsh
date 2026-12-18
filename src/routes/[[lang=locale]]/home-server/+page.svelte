@@ -77,7 +77,7 @@
 	>
 		<span class="m-eyebrow">{tr('Secondary rack')}</span>
 		<div class="secondary-copy">
-			<h3 id="secondary-title" class="secondary-title">{tr('6U mini rack')}</h3>
+			<h3 id="secondary-title" class="m-tile-title">{tr('6U mini rack')}</h3>
 			<p>{tr(secondary.note)}</p>
 		</div>
 		<dl class="secondary-stats">
@@ -95,7 +95,14 @@
 	<a class="m-tile m-tile-link m-tile--ink m-span-4 media-tile" href={secondary.image}>
 		<span class="m-eyebrow">{tr('Photo')}</span>
 		<span class="media-frame">
-			<img src={secondary.image} alt={tr(secondary.alt)} loading="lazy" decoding="async" />
+			<img
+				src={secondary.image}
+				width={secondary.width}
+				height={secondary.height}
+				alt={tr(secondary.alt)}
+				loading="lazy"
+				decoding="async"
+			/>
 		</span>
 		<span class="media-caption">
 			{tr('Rack setup')} <span aria-hidden="true">→</span>
@@ -132,6 +139,11 @@
 		font: var(--label) var(--font-mono);
 		border-top: 1px solid var(--line);
 		padding-top: 16px;
+	}
+	.rack-links a {
+		display: inline-block;
+		min-height: 24px;
+		line-height: 24px;
 	}
 	.stats-tile {
 		margin-top: 10px;
@@ -205,14 +217,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: 10px;
-	}
-
-	.secondary-title {
-		margin: 0;
-		font-size: clamp(1.5rem, 2.2vw, 2rem);
-		font-weight: 600;
-		line-height: 1;
-		letter-spacing: -0.04em;
 	}
 
 	.secondary-copy p {

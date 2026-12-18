@@ -123,6 +123,14 @@
 	border-color: var(--blue);
 	color: var(--on-blue);
 }
+.m-tile-title {
+	margin: 0;
+	font-size: clamp(1.5rem, 2.2vw, 2rem);
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: -0.04em;
+}
+
 .mosaic-site ::selection {
 	background: var(--blue);
 	color: var(--on-blue);

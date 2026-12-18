@@ -5,15 +5,26 @@
 	import PageHeader from './PageHeader.svelte';
 	import type { Resource } from './content.ts';
 	import type { Snippet } from 'svelte';
-	let { resource, index, children }: { resource: Resource; index: number; children: Snippet } =
-		$props();
+	let {
+		resource,
+		index,
+		children,
+		centered = false
+	}: {
+		resource?: Resource;
+		index?: number;
+		children: Snippet;
+		centered?: boolean;
+	} = $props();
 </script>
 
-<div class="site">
+<div class="site" class:centered>
 	<div class="shell">
 		<SiteHeader />
 		<main id="main" class="site-main">
-			<PageHeader {resource} {index} />
+			{#if resource && index !== undefined}
+				<PageHeader {resource} {index} />
+			{/if}
 			{@render children()}
 		</main>
 		<SiteFooter />
@@ -38,5 +49,22 @@
 
 	.site-main {
 		margin-top: 14px;
+	}
+
+	.site.centered {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.site.centered .shell {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+	}
+
+	.site.centered .site-main {
+		display: grid;
+		flex: 1;
+		align-content: center;
 	}
 </style>

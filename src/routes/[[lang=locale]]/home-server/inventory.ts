@@ -237,6 +237,8 @@ export const secondary = {
 	id: 'parents',
 	title: 'Secondary rack',
 	image: '/home-server/parents-rack-setup.jpeg',
+	width: 1800,
+	height: 2400,
 	alt: 'Parents rack with a white mini rack, NAS, Firewalla Orange, eero routers, and surge protector',
 	note: "The smaller rack at my parents' house runs on 2.5 GbE.",
 	diagram: {

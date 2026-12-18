@@ -53,7 +53,7 @@
 	<section class="m-tile m-tile--cream m-span-5 hyper-tile" aria-labelledby="hyper-title">
 		<span class="m-eyebrow">Karabiner-Elements</span>
 		<div class="hyper-copy">
-			<h2 id="hyper-title" class="tile-title">{tr('Caps Lock does double duty.')}</h2>
+			<h2 id="hyper-title" class="m-tile-title">{tr('Caps Lock does double duty.')}</h2>
 			<p>
 				{tr(
 					'Tap Caps Lock for Escape. Hold it with another key for Hyper (Control + Option + Shift + Command).'
@@ -131,7 +131,7 @@
 		<div class="raycast-head">
 			<div>
 				<span class="m-eyebrow">{tr('Raycast apps')}</span>
-				<h2 id="raycast-title" class="tile-title">{tr('App shortcuts')}</h2>
+				<h2 id="raycast-title" class="m-tile-title">{tr('App shortcuts')}</h2>
 			</div>
 			<p class="raycast-note">
 				{tr('I set these up separately in Raycast. Hold Hyper and press the indicated key.')}
@@ -196,16 +196,9 @@
 		margin-top: 10px;
 	}
 
-	.tile-title {
-		margin: 0;
-		font-size: clamp(1.5rem, 2.2vw, 2rem);
-		font-weight: 600;
-		line-height: 1;
-		letter-spacing: -0.04em;
-	}
-
 	.hyper-tile {
 		gap: 24px;
+		justify-content: flex-start;
 	}
 
 	.hyper-copy {
@@ -257,6 +250,7 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 10px;
+		margin-top: auto;
 		padding-top: 16px;
 		border-top: 1px solid var(--line);
 	}
@@ -520,6 +514,9 @@
 	}
 
 	.dialog-download {
+		display: inline-block;
+		min-height: 24px;
+		line-height: 24px;
 		font-family: var(--font-mono);
 		font-size: var(--label);
 	}
