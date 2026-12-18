@@ -443,7 +443,7 @@
 			grid-column: 1/-1;
 		}
 		.featured .resource-arrow {
-			align-self: center;
+			align-self: end;
 		}
 		.name {
 			font-size: clamp(3rem, 17vw, 6rem);

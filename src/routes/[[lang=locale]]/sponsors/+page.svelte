@@ -97,7 +97,7 @@
 			</span>
 
 			<span class="sponsor-main">
-				<span class="sponsor-name">{sponsor.name}</span>
+				<span class="m-tile-title">{sponsor.name}</span>
 				<span class="sponsor-desc">{tr(sponsor.description)}</span>
 			</span>
 
@@ -111,16 +111,37 @@
 
 <style>
 	.sponsor-grid {
-		display: flex;
-		flex-wrap: wrap;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 10px;
 		margin-top: 10px;
 	}
 
 	.sponsor-tile {
-		flex: 0 0 calc((100% - 20px) / 3);
 		min-height: 290px;
 		gap: 22px;
+	}
+
+	/* A leftover tile fills the row instead of sitting in an empty column. */
+	.sponsor-tile:last-child:nth-child(3n + 1) {
+		grid-column: 1 / -1;
+		flex-direction: row;
+		align-items: center;
+		min-height: 0;
+		gap: 24px;
+	}
+
+	.sponsor-tile:last-child:nth-child(3n + 1) .logo-plate {
+		flex: 0 0 clamp(220px, 26%, 340px);
+	}
+
+	.sponsor-tile:last-child:nth-child(3n + 1) .sponsor-main {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.sponsor-tile:last-child:nth-child(3n + 1) .sponsor-cta {
+		flex: none;
 	}
 
 	.logo-plate {
@@ -149,13 +170,6 @@
 		gap: 9px;
 	}
 
-	.sponsor-name {
-		font-size: clamp(1.4rem, 2vw, 1.9rem);
-		font-weight: 600;
-		line-height: 1;
-		letter-spacing: -0.04em;
-	}
-
 	.sponsor-desc {
 		font-size: 0.875rem;
 		line-height: 1.45;
@@ -178,19 +192,53 @@
 	}
 
 	@media (max-width: 1000px) {
+		.sponsor-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
 		.sponsor-tile {
-			flex-basis: calc((100% - 10px) / 2);
 			min-height: 250px;
+		}
+
+		/* Two columns leave a different orphan, so re-check it for the row. */
+		.sponsor-tile:last-child:nth-child(2n + 1) {
+			grid-column: 1 / -1;
+			flex-direction: row;
+			align-items: center;
+			min-height: 0;
+			gap: 24px;
+		}
+
+		.sponsor-tile:last-child:nth-child(2n + 1) .logo-plate {
+			flex: 0 0 clamp(220px, 26%, 340px);
+		}
+
+		.sponsor-tile:last-child:nth-child(2n + 1) .sponsor-main {
+			flex: 1;
+			min-width: 0;
+		}
+
+		.sponsor-tile:last-child:nth-child(2n + 1) .sponsor-cta {
+			flex: none;
 		}
 	}
 	@media (max-width: 700px) {
 		.sponsor-grid {
+			grid-template-columns: minmax(0, 1fr);
 			gap: 8px;
 			margin-top: 8px;
 		}
-		.sponsor-tile {
-			flex-basis: 100%;
+		.sponsor-tile,
+		.sponsor-tile:last-child:nth-child(3n + 1),
+		.sponsor-tile:last-child:nth-child(2n + 1) {
 			min-height: 0;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 22px;
+		}
+		.sponsor-tile:last-child:nth-child(3n + 1) .logo-plate,
+		.sponsor-tile:last-child:nth-child(2n + 1) .logo-plate {
+			flex: none;
 		}
 	}
 </style>

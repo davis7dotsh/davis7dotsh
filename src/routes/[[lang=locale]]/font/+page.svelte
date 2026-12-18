@@ -3,7 +3,10 @@
 </script>
 
 <div class="m-grid font-grid">
-	<section class="m-tile m-tile--cream m-span-8 showcase-tile" aria-labelledby="showcase-title">
+	<section
+		class="m-tile m-tile--cream m-span-8 tablet-wide showcase-tile"
+		aria-labelledby="showcase-title"
+	>
 		<div class="showcase-top">
 			<span class="m-eyebrow">{tr('Editor preview')}</span>
 			<span class="m-eyebrow">Cursor</span>
@@ -26,7 +29,7 @@
 		<h2 id="showcase-title" class="sr-only">{tr('Berkeley Mono showcase')}</h2>
 	</section>
 
-	<aside class="m-tile m-tile--blue m-span-4 font-side" aria-labelledby="font-title">
+	<aside class="m-tile m-tile--blue m-span-4 tablet-wide font-side" aria-labelledby="font-title">
 		<span class="m-eyebrow">{tr('The font')}</span>
 		<h2 id="font-title" class="font-title">
 			Berkeley<br />Mono
@@ -46,7 +49,7 @@
 	<section class="m-tile m-tile--ink m-span-6 theme-tile" aria-labelledby="theme-title">
 		<span class="m-eyebrow">{tr('Theme')}</span>
 		<div class="meta-main">
-			<h2 id="theme-title" class="meta-title">GitHub Dark Default</h2>
+			<h2 id="theme-title" class="m-tile-title">GitHub Dark Default</h2>
 			<p class="meta-desc">{tr('The editor theme in the preview.')}</p>
 		</div>
 		<a
@@ -63,7 +66,7 @@
 	<section class="m-tile m-tile--cream m-span-6 icons-tile" aria-labelledby="icons-title">
 		<span class="m-eyebrow">{tr('Icons')}</span>
 		<div class="meta-main">
-			<h2 id="icons-title" class="meta-title">vscode-icons</h2>
+			<h2 id="icons-title" class="m-tile-title">vscode-icons</h2>
 			<p class="meta-desc">{tr('The file icons in the preview.')}</p>
 		</div>
 		<a
@@ -111,6 +114,12 @@
 		font-family: var(--font-mono);
 		font-size: var(--label);
 		color: var(--muted-text);
+	}
+
+	.showcase-figure figcaption a {
+		display: inline-block;
+		min-height: 24px;
+		line-height: 24px;
 	}
 
 	.font-side {
@@ -176,14 +185,6 @@
 		gap: 10px;
 	}
 
-	.meta-title {
-		margin: 0;
-		font-size: clamp(1.5rem, 2.4vw, 2.1rem);
-		font-weight: 600;
-		line-height: 1;
-		letter-spacing: -0.04em;
-	}
-
 	.meta-desc {
 		margin: 0;
 		font-size: 0.875rem;
@@ -193,6 +194,9 @@
 
 	.meta-link {
 		align-self: flex-start;
+		display: inline-block;
+		min-height: 24px;
+		line-height: 24px;
 		font-family: var(--font-mono);
 		font-size: var(--label);
 	}

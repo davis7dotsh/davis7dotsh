@@ -33,7 +33,7 @@
 		justify-content: space-between;
 		gap: 24px;
 		min-height: clamp(180px, 16vw, 220px);
-		padding: clamp(20px, 2.6vw, 32px);
+		padding: clamp(18px, 2.2vw, 28px);
 	}
 
 	.head-main {

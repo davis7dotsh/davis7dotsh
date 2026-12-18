@@ -50,7 +50,7 @@ Edit ~/.tmux.conf as requested. After each change, give me the command to reload
 	<section class="m-tile m-tile--cream m-span-7 intro-tile" aria-labelledby="intro-title">
 		<span class="m-eyebrow">{tr('01 / Apps')}</span>
 		<div class="intro-copy">
-			<h2 id="intro-title" class="tile-title">{tr('Keyboard shortcuts')}</h2>
+			<h2 id="intro-title" class="m-tile-title">{tr('Keyboard shortcuts')}</h2>
 			<p>
 				{tr(
 					'I wanted to move around my Mac as quickly as I could on Linux. These are the three apps I use most.'
@@ -142,7 +142,7 @@ Edit ~/.tmux.conf as requested. After each change, give me the command to reload
 	<section class="m-tile m-tile--ink m-span-4 karabiner-tile" aria-labelledby="karabiner-title">
 		<span class="m-eyebrow">Karabiner-Elements</span>
 		<div class="body-copy">
-			<h2 id="karabiner-title" class="tile-title">{tr('The Hyper key')}</h2>
+			<h2 id="karabiner-title" class="m-tile-title">{tr('The Hyper key')}</h2>
 			<p>
 				{tr(
 					'Hyper gives me a set of shortcuts that rarely overlap with an app’s own bindings. I use Hyper + J and Hyper + K to page down and up.'
@@ -157,7 +157,7 @@ Edit ~/.tmux.conf as requested. After each change, give me the command to reload
 	<section class="m-tile m-tile--blue m-span-3 raycast-tile" aria-labelledby="raycast-title">
 		<span class="m-eyebrow">Raycast</span>
 		<div class="body-copy">
-			<h2 id="raycast-title" class="tile-title">{tr('Hyper + Space')}</h2>
+			<h2 id="raycast-title" class="m-tile-title">{tr('Hyper + Space')}</h2>
 			<p>
 				{tr(
 					'I press Caps Lock + Space to open Raycast. For apps I use all day, I assign shortcuts in Raycast so I can jump straight to them.'
@@ -222,14 +222,6 @@ Edit ~/.tmux.conf as requested. After each change, give me the command to reload
 		margin-top: 10px;
 	}
 
-	.tile-title {
-		margin: 0;
-		font-size: clamp(1.5rem, 2.2vw, 2rem);
-		font-weight: 600;
-		line-height: 1;
-		letter-spacing: -0.04em;
-	}
-
 	.intro-tile {
 		gap: 26px;
 	}
@@ -252,12 +244,18 @@ Edit ~/.tmux.conf as requested. After each change, give me the command to reload
 	.tool-list {
 		display: flex;
 		flex-direction: column;
-		gap: 8px;
+		gap: 4px;
 		margin: 2px 0 0;
 		padding: 0;
 		list-style: none;
 		font-size: 0.9375rem;
 		font-weight: 500;
+	}
+
+	.tool-list a {
+		display: inline-block;
+		min-height: 24px;
+		line-height: 24px;
 	}
 
 	.tool-list li {
@@ -352,6 +350,7 @@ Edit ~/.tmux.conf as requested. After each change, give me the command to reload
 
 	.quote-tile {
 		gap: 14px;
+		justify-content: flex-start;
 	}
 
 	.pull-quote {
@@ -376,6 +375,9 @@ Edit ~/.tmux.conf as requested. After each change, give me the command to reload
 
 	.tile-link {
 		align-self: flex-start;
+		display: inline-block;
+		min-height: 24px;
+		line-height: 24px;
 		font-family: var(--font-mono);
 		font-size: var(--label);
 	}

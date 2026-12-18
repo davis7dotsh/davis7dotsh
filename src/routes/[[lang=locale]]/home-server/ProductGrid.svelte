@@ -43,7 +43,7 @@
 				</span>
 
 				<span class="product-main">
-					<span class="product-name">{product.item}</span>
+					<span class="product-name">{tr(product.item)}</span>
 					{#if product.note}
 						<span class="product-note">{tr(product.note)}</span>
 					{/if}
@@ -170,6 +170,41 @@
 			color 160ms ease;
 	}
 
+	@media (min-width: 1101px) {
+		/* A lone tile in the last row becomes a full-width banner instead of
+		   leaving three empty columns. */
+		.product-grid > li:last-child:nth-child(4n + 1) {
+			grid-column: 1 / -1;
+		}
+
+		.product-grid > li:last-child:nth-child(4n + 1) .product-tile {
+			flex-direction: row;
+			align-items: center;
+			gap: 24px;
+			min-height: 0;
+			padding: 16px;
+		}
+
+		.product-grid > li:last-child:nth-child(4n + 1) .product-image {
+			flex: 0 0 240px;
+			width: 240px;
+		}
+
+		.product-grid > li:last-child:nth-child(4n + 1) .product-main {
+			flex: 1;
+		}
+
+		.product-grid > li:last-child:nth-child(4n + 1) .product-foot {
+			flex: 0 0 220px;
+			flex-direction: column;
+			align-items: flex-start;
+			justify-content: center;
+			gap: 8px;
+			padding-top: 0;
+			border-top: 0;
+		}
+	}
+
 	@media (max-width: 1100px) {
 		.product-grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -183,6 +218,31 @@
 
 		.product-tile {
 			min-height: 260px;
+		}
+
+		/* Same idea at two columns: image beside a stacked body so the name keeps
+		   a usable column at every width. */
+		.product-grid > li:last-child:nth-child(2n + 1) {
+			grid-column: 1 / -1;
+		}
+
+		.product-grid > li:last-child:nth-child(2n + 1) .product-tile {
+			display: grid;
+			grid-template-columns: 180px minmax(0, 1fr);
+			align-items: center;
+			gap: 12px 16px;
+			min-height: 0;
+			padding: 12px;
+		}
+
+		.product-grid > li:last-child:nth-child(2n + 1) .product-image {
+			grid-row: 1 / -1;
+			width: 180px;
+		}
+
+		.product-grid > li:last-child:nth-child(2n + 1) .product-main,
+		.product-grid > li:last-child:nth-child(2n + 1) .product-foot {
+			grid-column: 2;
 		}
 	}
 
@@ -217,11 +277,48 @@
 			width: 1.6rem;
 			height: 1.6rem;
 		}
+
+		.product-grid > li:last-child:nth-child(2n + 1) .product-tile {
+			grid-template-columns: 140px minmax(0, 1fr);
+			gap: 10px 12px;
+		}
+
+		.product-grid > li:last-child:nth-child(2n + 1) .product-image {
+			width: 140px;
+		}
 	}
 
 	@media (max-width: 430px) {
 		.product-grid {
 			grid-template-columns: 1fr;
+		}
+
+		.product-grid > li:last-child:nth-child(2n + 1) {
+			grid-column: auto;
+		}
+
+		.product-grid > li:last-child:nth-child(2n + 1) .product-tile {
+			display: flex;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 10px;
+			padding: 12px;
+		}
+
+		.product-grid > li:last-child:nth-child(2n + 1) .product-image {
+			flex: none;
+			width: 100%;
+			aspect-ratio: 1.6;
+		}
+
+		.product-grid > li:last-child:nth-child(2n + 1) .product-foot {
+			flex: none;
+			flex-direction: row;
+			align-items: flex-end;
+			justify-content: space-between;
+			gap: 10px;
+			padding-top: 10px;
+			border-top: 1px solid var(--line);
 		}
 
 		.product-tile {

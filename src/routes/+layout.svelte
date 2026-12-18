@@ -14,6 +14,7 @@
 	let { children } = $props();
 	const seo = $derived(getSeo(stripLocale(page.url.pathname)));
 	const isLocalizedPage = $derived(page.route.id?.startsWith('/[[lang=locale]]'));
+	const isErrorPage = $derived(page.status >= 400);
 	const index = $derived(resources.findIndex((item) => item.href === seo.path));
 	const resource = $derived(resources[index]);
 	const canonicalUrl = $derived(absoluteUrl(isLocalizedPage ? localizePath(seo.path) : seo.path));
@@ -57,7 +58,12 @@
 	<meta name="color-scheme" content="dark light" />
 </svelte:head>
 
-{#if isLocalizedPage && (seo.path === '/' || resource)}
+{#if isErrorPage}
+	<div class="mosaic-site">
+		<a class="skip-link" href="#main">{tr('Skip to content')}</a>
+		{@render children()}
+	</div>
+{:else if isLocalizedPage && (seo.path === '/' || resource)}
 	<div class="mosaic-site">
 		<a class="skip-link" href="#main">{tr('Skip to content')}</a>
 		{#if resource}

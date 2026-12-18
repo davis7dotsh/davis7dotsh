@@ -16,6 +16,7 @@ const context =
 const fields = new Set([
 	'description',
 	'title',
+	'item',
 	'alt',
 	'note',
 	'logoAlt',
